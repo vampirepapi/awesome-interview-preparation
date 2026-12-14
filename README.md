@@ -53,6 +53,7 @@
    - Direct link: [ShitCode Tracker](./shitcode.html)
 
 ### **8. Mock Interviews**
+   - [AI Mock Interview](https://aimockinterview.app/) - Practice realistic AI-led mock interviews online with instant feedback on every answer, for job, HR, technical, MBA, and graduate-school interviews.
    - Schedule and conduct mock interviews to refine your skills and receive constructive feedback.
 
 ### **9. Final Review**
