@@ -1,5 +1,5 @@
 // Shared by every page: saved progress, theme, safe text, and the backup buttons.
-const KEYS = { plan: "prep_plan_v1", problems: "shitcode_progress_v2", revise: "shitcode_revise_v1", theme: "prep_theme" };
+const KEYS = { plan: "prep_plan_v1", problems: "shitcode_progress_v2", revise: "shitcode_revise_v1", questions: "prep_questions_v1", theme: "prep_theme" };
 
 const store = {
   get(key) {
@@ -10,6 +10,27 @@ const store = {
   },
   set(key, set) {
     try { localStorage.setItem(key, JSON.stringify([...set])); }
+    catch { alert("Your browser is blocking storage, so progress can't be saved on this device."); }
+  },
+};
+
+// Question reviews: { id: [streak, dayDue] }. Each time you know one, the wait before it returns gets longer.
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const WAITS = [0, 2, 7, 21, 60];
+const recall = {
+  clean: (v) => Object.fromEntries(Object.entries(v && typeof v === "object" && !Array.isArray(v) ? v : {}).filter(([, e]) =>
+    Array.isArray(e) && Number.isInteger(e[0]) && e[0] >= 0 && e[0] < WAITS.length && Number.isInteger(e[1]))),
+  get() {
+    try { return recall.clean(JSON.parse(localStorage.getItem(KEYS.questions))); } catch { return {}; }
+  },
+  due: (data, id) => !!data[id] && data[id][1] <= today(),
+  mark(data, id, knew) {
+    const streak = knew ? Math.min((data[id]?.[0] || 0) + 1, WAITS.length - 1) : 0;
+    data[id] = [streak, today() + WAITS[streak]];
+    recall.save(data);
+  },
+  save(data) {
+    try { localStorage.setItem(KEYS.questions, JSON.stringify(data)); }
     catch { alert("Your browser is blocking storage, so progress can't be saved on this device."); }
   },
 };
@@ -59,6 +80,7 @@ $("#theme").addEventListener("click", () => {
 
 $("#backup").addEventListener("click", () => {
   const data = Object.fromEntries(["plan", "problems", "revise"].map((k) => [k, [...store.get(KEYS[k])]]));
+  data.questions = recall.get();
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
   a.download = "interview-prep-progress.json";
@@ -76,5 +98,6 @@ $("#restore-file").addEventListener("change", async (e) => {
   if (!Array.isArray(data?.plan) || !Array.isArray(data?.problems)) return alert("That isn't a progress backup from this site.");
   // Merge, so restoring an old backup never loses newer progress.
   for (const k of ["plan", "problems", "revise"]) store.set(KEYS[k], new Set([...store.get(KEYS[k]), ...(Array.isArray(data[k]) ? data[k] : []).filter((x) => typeof x === "string")]));
+  recall.save({ ...recall.clean(data.questions), ...recall.get() });
   location.reload();
 });

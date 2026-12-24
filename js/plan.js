@@ -3,6 +3,7 @@ const problems = new Map(PROBLEMS.flatMap((c) => c.items).map((p) => [p[0], p]))
 const all = PLAN.flatMap((w) => w.tasks);
 const count = (tasks) => tasks.filter((t) => done.has(t.id)).length;
 const weeksOf = (l) => PLAN.filter((w) => w.n >= l.from && w.n <= l.to);
+const asked = Object.fromEntries(QUESTIONS.map((w) => [w.week, w.items.length]));
 const GROUPS = [["Weekdays", (t) => t.day], ["Every day this week", (t) => t.group === "daily"], ["Weekend", (t) => t.group === "weekend"]];
 
 // Which resource topics to show inside each stage.
@@ -25,7 +26,7 @@ $("#weeks").innerHTML = LINES.map((l) => `
       <div class="in">${GROUPS.map(([name, fn]) => {
         const list = w.tasks.filter(fn);
         return list.length ? `<h3>${name}</h3><ul>${list.map(task).join("")}</ul>` : "";
-      }).join("")}</div></details>`).join("")}
+      }).join("")}${asked[w.n] ? `<p class="ask"><a href="questions.html#week-${w.n}">Test yourself: ${asked[w.n]} interview questions on this week</a></p>` : ""}</div></details>`).join("")}
     ${HELP[l.id].length ? `<details class="row"><summary class="line"><span><b>Resources for ${l.name}</b><small>${HELP[l.id].length} ${HELP[l.id].length === 1 ? "link" : "links"}</small></span><span></span><span></span>${CHEVRON}</summary>
       <div class="in"><ul class="links">${HELP[l.id].map(resourceLink).join("")}</ul></div></details>` : ""}
   </div>`).join("");
