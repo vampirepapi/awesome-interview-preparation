@@ -293,83 +293,78 @@ window.PLAN = [
  },
  {
   "n": 7,
-  "title": "SOLID Principles (Part 1)",
+  "title": "JVM Internals & Modern Java",
   "tasks": [
    {
-    "id": "d31",
+    "id": "jvm-memory",
     "day": 31,
-    "text": "Introduction to SOLID Principles. Why they matter for maintainable and scalable code."
+    "text": "JVM memory: heap (young and old generation), thread stacks, metaspace. Class loading in brief. `StackOverflowError` vs `OutOfMemoryError`, and what usually causes each."
    },
    {
-    "id": "d32",
+    "id": "jvm-gc",
     "day": 32,
-    "text": "**S**ingle Responsibility Principle (SRP). Define, understand examples, identify violations."
+    "text": "Garbage collection: reachability and GC roots, minor vs major collections, stop-the-world pauses. G1 (the usual default) vs ZGC (low pause). How a Java program can still leak memory (static collections, unclosed resources, `ThreadLocal`)."
    },
    {
-    "id": "d33",
+    "id": "deadlocks",
     "day": 33,
-    "text": "Practice SRP: Refactor simple Java classes to adhere to SRP. Discuss scenarios."
+    "text": "Deadlocks: the four conditions, preventing them with lock ordering and `tryLock`. `ReentrantLock` and `ReadWriteLock` vs `synchronized`. `ThreadLocal` and its pitfalls in thread pools."
    },
    {
-    "id": "d34",
+    "id": "completable-future",
     "day": 34,
-    "text": "**O**pen/Closed Principle (OCP). Define, understand role of abstraction/polymorphism."
+    "text": "`CompletableFuture`: `supplyAsync`, `thenApply` vs `thenCompose`, `thenCombine`, `allOf`, `exceptionally`. Why to pass your own executor for blocking work."
    },
    {
-    "id": "d35",
+    "id": "modern-java",
     "day": 35,
-    "text": "Practice OCP: Implement examples using interfaces/abstract classes to allow extension without modification (e.g., different notification types)."
+    "text": "Java after 8: `var`, text blocks, switch expressions, records (16), sealed classes (17), pattern matching for `switch` and virtual threads (21). When virtual threads help (blocking I/O) and when they do not (CPU-bound work)."
    },
    {
-    "id": "w7-weekend-1",
+    "id": "jvm-weekend-1",
     "group": "weekend",
-    "text": "Review SRP & OCP in depth."
+    "text": "Write a small program that leaks memory, run it with a low `-Xmx`, and find the leak in a heap dump with VisualVM."
    },
    {
-    "id": "w7-weekend-2",
+    "id": "jvm-weekend-2",
     "group": "weekend",
-    "text": "Find examples/violations in standard Java libraries or small code snippets."
+    "text": "Write a deadlock on purpose, find it with `jstack`, then fix it."
    },
    {
-    "id": "w7-weekend-3",
+    "id": "jvm-weekend-3",
     "group": "weekend",
-    "text": "Practice refactoring small examples to adhere to SRP/OCP. Explain the benefits."
+    "text": "Call three slow methods in parallel with `CompletableFuture` and combine the results. Then do the same with virtual threads."
    }
   ]
  },
  {
   "n": 8,
-  "title": "SOLID Principles (Part 2)",
+  "title": "SOLID Principles",
   "tasks": [
    {
-    "id": "d36",
+    "id": "d33",
     "day": 36,
-    "text": "**L**iskov Substitution Principle (LSP). Define, understand the \"is-a\" contract strictly. Common violations (e.g., throwing unexpected exceptions)."
+    "text": "**S**ingle Responsibility Principle (SRP), and why SOLID matters for maintainable code. Identify violations, then refactor a simple class to follow SRP."
+   },
+   {
+    "id": "d35",
+    "day": 37,
+    "text": "**O**pen/Closed Principle (OCP): the role of abstraction and polymorphism. Practice: add a new notification type without changing existing code."
    },
    {
     "id": "d37",
-    "day": 37,
-    "text": "Practice LSP: Analyze examples, discuss why certain inheritance hierarchies violate LSP."
+    "day": 38,
+    "text": "**L**iskov Substitution Principle (LSP): the \"is-a\" contract taken strictly. Common violations (e.g., throwing unexpected exceptions) and why some inheritance hierarchies break it."
    },
    {
     "id": "d38",
-    "day": 38,
+    "day": 39,
     "text": "**I**nterface Segregation Principle (ISP). Define, benefits of smaller, client-specific interfaces over large, monolithic ones."
    },
    {
     "id": "d39",
-    "day": 39,
-    "text": "**D**ependency Inversion Principle (DIP). Define, depend on abstractions, not concretions. Relation to IoC/DI frameworks (like Spring)."
-   },
-   {
-    "id": "d40",
     "day": 40,
-    "text": "SOLID Principles Review: Discuss how all 5 principles work together. Analyze a slightly larger code example for overall SOLID adherence. Discuss trade-offs."
-   },
-   {
-    "id": "w8-weekend-1",
-    "group": "weekend",
-    "text": "Review LSP, ISP, DIP thoroughly."
+    "text": "**D**ependency Inversion Principle (DIP). Define, depend on abstractions, not concretions. Relation to IoC/DI frameworks (like Spring)."
    },
    {
     "id": "w8-weekend-2",
@@ -380,42 +375,42 @@ window.PLAN = [
     "id": "w8-weekend-3",
     "group": "weekend",
     "text": "Analyze code snippets online or from personal projects for SOLID violations and suggest improvements. Explain the \"why\" behind each principle."
+   },
+   {
+    "id": "w7-weekend-3",
+    "group": "weekend",
+    "text": "Refactor one small personal project class by class. Be ready to explain the trade-offs, including when SOLID is overkill."
    }
   ]
  },
  {
   "n": 9,
-  "title": "Creational Patterns",
+  "title": "Design Patterns (Part 1): Creational & Structural",
   "tasks": [
    {
-    "id": "d41",
-    "day": 41,
-    "text": "Intro to Design Patterns: Purpose, Benefits. Categories (Creational, Structural, Behavioral)."
-   },
-   {
     "id": "d42",
-    "day": 42,
-    "text": "Singleton Pattern: Different implementations (eager, lazy, static block, enum), thread safety considerations, use cases, drawbacks."
-   },
-   {
-    "id": "d43",
-    "day": 43,
-    "text": "Factory Method Pattern: Define, structure, use cases (defer instantiation to subclasses), implementation."
+    "day": 41,
+    "text": "What design patterns are for. Singleton: eager, lazy, static holder and enum implementations, thread safety, use cases and drawbacks."
    },
    {
     "id": "d44",
-    "day": 44,
-    "text": "Abstract Factory Pattern: Define, structure, use cases (families of related objects), implementation, compare with Factory Method."
+    "day": 42,
+    "text": "Factory Method (defer creation to subclasses) and Abstract Factory (families of related objects). Implement both and compare them."
    },
    {
     "id": "d45",
-    "day": 45,
+    "day": 43,
     "text": "Builder Pattern: Define, Effective Java approach (static nested builder), use cases (complex object construction, immutability)."
    },
    {
-    "id": "w9-weekend-1",
-    "group": "weekend",
-    "text": "Review Singleton, Factory Method, Abstract Factory, Builder patterns."
+    "id": "d47",
+    "day": 44,
+    "text": "Adapter: make incompatible interfaces work together. Object adapter (composition) vs class adapter (inheritance, less common in Java)."
+   },
+   {
+    "id": "d49",
+    "day": 45,
+    "text": "Decorator: add responsibilities without subclassing. Java I/O (`BufferedReader(new FileReader(...))`) as the classic example."
    },
    {
     "id": "w9-weekend-2",
@@ -426,139 +421,52 @@ window.PLAN = [
     "id": "w9-weekend-3",
     "group": "weekend",
     "text": "Identify scenarios from experience or libraries where each pattern might be used."
+   },
+   {
+    "id": "w10-weekend-3",
+    "group": "weekend",
+    "text": "Compare Decorator with inheritance for adding functionality."
    }
   ]
  },
  {
   "n": 10,
-  "title": "Structural Patterns (Part 1)",
-  "tasks": [
-   {
-    "id": "d46",
-    "day": 46,
-    "text": "Adapter Pattern: Define, purpose (making incompatible interfaces work together)."
-   },
-   {
-    "id": "d47",
-    "day": 47,
-    "text": "Adapter Pattern Implementation: Object Adapter (composition) vs Class Adapter (inheritance - less common in Java). Examples."
-   },
-   {
-    "id": "d48",
-    "day": 48,
-    "text": "Decorator Pattern: Define, purpose (adding responsibilities dynamically without subclassing)."
-   },
-   {
-    "id": "d49",
-    "day": 49,
-    "text": "Decorator Pattern Implementation: Structure, discuss Java I/O (`BufferedReader(new FileReader(...))`) as an example."
-   },
-   {
-    "id": "d50",
-    "day": 50,
-    "text": "Facade Pattern: Define, purpose (providing a simplified interface to a complex subsystem). Implementation."
-   },
-   {
-    "id": "w10-weekend-1",
-    "group": "weekend",
-    "text": "Review Adapter, Decorator, Facade patterns."
-   },
-   {
-    "id": "w10-weekend-2",
-    "group": "weekend",
-    "text": "Implement simple examples for each."
-   },
-   {
-    "id": "w10-weekend-3",
-    "group": "weekend",
-    "text": "Compare Decorator vs Inheritance for adding functionality. Discuss Facade benefits."
-   }
-  ]
- },
- {
-  "n": 11,
-  "title": "Structural Patterns (Part 2) & Behavioral Patterns (Part 1)",
+  "title": "Design Patterns (Part 2): Structural & Behavioral",
   "tasks": [
    {
     "id": "d51",
-    "day": 51,
-    "text": "Proxy Pattern: Define, purpose (controlling access to an object), types (virtual, protection, remote - conceptual)."
-   },
-   {
-    "id": "d52",
-    "day": 52,
-    "text": "Composite Pattern: Define, purpose (treating individual objects and compositions uniformly - tree structures). Implementation."
-   },
-   {
-    "id": "d53",
-    "day": 53,
-    "text": "Introduction to Behavioral Patterns: Focus on communication and assignment of responsibilities between objects."
-   },
-   {
-    "id": "d54",
-    "day": 54,
-    "text": "Strategy Pattern: Define, purpose (defining a family of algorithms, encapsulating each, making them interchangeable)."
+    "day": 46,
+    "text": "Facade: a simple interface over a complex subsystem. Proxy: control access to an object (virtual, protection, remote). Spring uses proxies for `@Transactional`, so know this one well."
    },
    {
     "id": "d55",
-    "day": 55,
-    "text": "Strategy Pattern Implementation: Structure, relationship to OCP. Example (e.g., different sorting strategies)."
+    "day": 47,
+    "text": "Strategy: a family of interchangeable algorithms, and how it follows OCP. Implement one (e.g., payment methods) with interfaces, then with lambdas."
    },
    {
-    "id": "w11-weekend-1",
-    "group": "weekend",
-    "text": "Review Proxy, Composite, Strategy patterns."
+    "id": "d57",
+    "day": 48,
+    "text": "Observer: one-to-many notification. Subject and observer interfaces, event listeners, and how message queues apply the same idea."
+   },
+   {
+    "id": "d59",
+    "day": 49,
+    "text": "Template Method: an algorithm skeleton with steps left to subclasses. Compare it with Strategy. Spring's `JdbcTemplate` is a close relative."
+   },
+   {
+    "id": "d60",
+    "day": 50,
+    "text": "Composite (tree structures treated uniformly) and Command (a request as an object). Know the purpose and structure of each."
    },
    {
     "id": "w11-weekend-2",
     "group": "weekend",
-    "text": "Implement examples."
-   },
-   {
-    "id": "w11-weekend-3",
-    "group": "weekend",
-    "text": "Think about how Strategy differs from simple conditional logic or Template Method (preview)."
-   }
-  ]
- },
- {
-  "n": 12,
-  "title": "Behavioral Patterns (Part 2)",
-  "tasks": [
-   {
-    "id": "d56",
-    "day": 56,
-    "text": "Observer Pattern: Define, purpose (one-to-many dependency, automatic notification)."
-   },
-   {
-    "id": "d57",
-    "day": 57,
-    "text": "Observer Pattern Implementation: Structure (Subject, Observer interfaces), examples (event listeners in GUIs, message queues conceptually)."
-   },
-   {
-    "id": "d58",
-    "day": 58,
-    "text": "Template Method Pattern: Define, purpose (defining algorithm skeleton, deferring steps to subclasses)."
-   },
-   {
-    "id": "d59",
-    "day": 59,
-    "text": "Template Method Implementation: Structure (abstract class with template method and abstract/hook methods). Contrast with Strategy."
-   },
-   {
-    "id": "d60",
-    "day": 60,
-    "text": "Command Pattern (Optional but common): Define, purpose (encapsulating a request as an object). Structure."
-   },
-   {
-    "id": "w12-weekend-1",
-    "group": "weekend",
-    "text": "Review Observer, Template Method, Command patterns."
+    "text": "Implement Proxy, Strategy and Composite from scratch."
    },
    {
     "id": "w12-weekend-2",
     "group": "weekend",
-    "text": "Implement examples."
+    "text": "Implement Observer, Template Method and Command from scratch."
    },
    {
     "id": "w12-weekend-3",
@@ -568,32 +476,78 @@ window.PLAN = [
   ]
  },
  {
-  "n": 13,
+  "n": 11,
+  "title": "SQL & Databases",
+  "tasks": [
+   {
+    "id": "sql-joins",
+    "day": 51,
+    "text": "Joins: `INNER`, `LEFT`, `RIGHT`, `FULL`, self joins. `WHERE` vs `ON` in an outer join, and how `NULL` behaves in comparisons."
+   },
+   {
+    "id": "sql-aggregates",
+    "day": 52,
+    "text": "Aggregation: `GROUP BY`, `HAVING` vs `WHERE`. Subqueries, `EXISTS` vs `IN`, common table expressions, and window functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`)."
+   },
+   {
+    "id": "sql-indexes",
+    "day": 53,
+    "text": "Indexes: how a B-tree index works, composite indexes and column order, covering indexes, what an index costs on writes. Read a query plan with `EXPLAIN`."
+   },
+   {
+    "id": "sql-transactions",
+    "day": 54,
+    "text": "Transactions: ACID, isolation levels, and dirty, non-repeatable and phantom reads. Defaults: Read Committed in PostgreSQL, Repeatable Read in MySQL InnoDB. Optimistic vs pessimistic locking."
+   },
+   {
+    "id": "sql-design",
+    "day": 55,
+    "text": "Schema design: primary and foreign keys, one-to-many and many-to-many, normal forms up to 3NF, and when to denormalize."
+   },
+   {
+    "id": "sql-weekend-1",
+    "group": "weekend",
+    "text": "Solve the classics: second highest salary, top N per group, duplicate rows, customers with no orders."
+   },
+   {
+    "id": "sql-weekend-2",
+    "group": "weekend",
+    "text": "Load a table with 100,000+ rows, run a slow query, add an index, and compare the `EXPLAIN` output before and after."
+   },
+   {
+    "id": "sql-weekend-3",
+    "group": "weekend",
+    "text": "Open two database sessions and reproduce a non-repeatable read. Then prevent it with a higher isolation level."
+   }
+  ]
+ },
+ {
+  "n": 12,
   "title": "Spring Framework & Spring Boot Introduction",
   "tasks": [
    {
     "id": "d61",
-    "day": 61,
+    "day": 56,
     "text": "Why Spring? Core Concepts: Inversion of Control (IoC) Container, Dependency Injection (DI). Benefits."
    },
    {
     "id": "d62",
-    "day": 62,
+    "day": 57,
     "text": "Spring Boot Introduction: Goals (convention over configuration), Auto-configuration, Starters. Set up a project (Spring Initializr, Maven/Gradle basics). Project Structure."
    },
    {
     "id": "d63",
-    "day": 63,
+    "day": 58,
     "text": "Spring Core Annotations: `@Component`, `@Service`, `@Repository`, `@Configuration`. Component Scanning (`@ComponentScan`)."
    },
    {
     "id": "d64",
-    "day": 64,
+    "day": 59,
     "text": "Dependency Injection: `@Autowired`. Constructor Injection (preferred) vs. Setter/Field Injection. Qualifiers (`@Qualifier`, `@Primary`)."
    },
    {
     "id": "d65",
-    "day": 65,
+    "day": 60,
     "text": "Spring Bean Lifecycle (conceptual understanding: instantiation, population, initialization, destruction). Bean Scopes (`singleton`, `prototype`, `request`, `session`)."
    },
    {
@@ -619,32 +573,32 @@ window.PLAN = [
   ]
  },
  {
-  "n": 14,
+  "n": 13,
   "title": "Spring Boot Web (REST APIs)",
   "tasks": [
    {
     "id": "d66",
-    "day": 66,
+    "day": 61,
     "text": "Intro to Spring MVC. Role of `DispatcherServlet`. Request lifecycle (conceptual understanding)."
    },
    {
     "id": "d67",
-    "day": 67,
+    "day": 62,
     "text": "Building REST Controllers: `@RestController` (combines `@Controller` and `@ResponseBody`). `@RequestMapping` (class/method level)."
    },
    {
     "id": "d68",
-    "day": 68,
+    "day": 63,
     "text": "Handling HTTP Methods: `@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`."
    },
    {
     "id": "d69",
-    "day": 69,
+    "day": 64,
     "text": "Request Handling: Extracting data using `@PathVariable`, `@RequestParam`, `@RequestBody`. Automatic JSON conversion (Jackson)."
    },
    {
     "id": "d70",
-    "day": 70,
+    "day": 65,
     "text": "Response Handling: Returning data (POJOs automatically converted to JSON). Setting Response Status (`@ResponseStatus`, `ResponseEntity`). Basic Error Handling (`@ResponseStatus` on exceptions)."
    },
    {
@@ -670,33 +624,33 @@ window.PLAN = [
   ]
  },
  {
-  "n": 15,
-  "title": "Spring Data JPA",
+  "n": 14,
+  "title": "Spring Data JPA & Transactions",
   "tasks": [
    {
-    "id": "d71",
-    "day": 71,
-    "text": "Intro to ORM (Object-Relational Mapping) & JPA (Java Persistence API). Configure `application.properties`/`yml` for database connection (start with H2 in-memory)."
-   },
-   {
     "id": "d72",
-    "day": 72,
-    "text": "Entities: `@Entity` annotation. Primary Keys: `@Id`, `@GeneratedValue`. Basic column mapping: `@Column`."
-   },
-   {
-    "id": "d73",
-    "day": 73,
-    "text": "Spring Data Repositories: `JpaRepository` interface. Basic CRUD operations out-of-the-box (`save()`, `findById()`, `findAll()`, `deleteById()`)."
+    "day": 66,
+    "text": "ORM and JPA. Configure the database connection (start with H2 in-memory). Entities: `@Entity`, `@Id`, `@GeneratedValue`, `@Column`."
    },
    {
     "id": "d74",
-    "day": 74,
-    "text": "Derived Query Methods: Creating queries automatically from method names (e.g., `findByTitle(String title)`, `findByStatusAndPriority(...)`)."
+    "day": 67,
+    "text": "`JpaRepository`: built-in CRUD, and derived query methods (e.g., `findByTitle(String title)`, `findByStatusAndPriority(...)`)."
    },
    {
     "id": "d75",
-    "day": 75,
+    "day": 68,
     "text": "Custom Queries: `@Query` annotation for writing custom JPQL (Java Persistence Query Language) or Native SQL queries. Named parameters."
+   },
+   {
+    "id": "jpa-n-plus-one",
+    "day": 69,
+    "text": "Relationships: `@OneToMany`, `@ManyToOne`, lazy vs eager loading. The N+1 query problem: spot it in the SQL log and fix it with `JOIN FETCH` or `@EntityGraph`. What causes `LazyInitializationException`."
+   },
+   {
+    "id": "spring-transactional",
+    "day": 70,
+    "text": "`@Transactional`: how the proxy works, why calling it from the same class skips it, rollback rules (unchecked exceptions by default), propagation (`REQUIRED` vs `REQUIRES_NEW`), `readOnly`, isolation."
    },
    {
     "id": "w15-weekend-1",
@@ -709,11 +663,6 @@ window.PLAN = [
     "text": "Define an `@Entity` for your resource (e.g., Task)."
    },
    {
-    "id": "w15-weekend-3",
-    "group": "weekend",
-    "text": "Create a `JpaRepository` interface."
-   },
-   {
     "id": "w15-weekend-4",
     "group": "weekend",
     "text": "Implement full CRUD functionality using the repository."
@@ -722,37 +671,47 @@ window.PLAN = [
     "id": "w15-weekend-5",
     "group": "weekend",
     "text": "Practice writing a few derived query methods and one `@Query`."
+   },
+   {
+    "id": "jpa-weekend-1",
+    "group": "weekend",
+    "text": "Add a second entity with a relationship, cause an N+1 problem on purpose, then fix it."
+   },
+   {
+    "id": "jpa-weekend-2",
+    "group": "weekend",
+    "text": "Write a two-step service method that fails halfway, and prove that `@Transactional` rolls it back."
    }
   ]
  },
  {
-  "n": 16,
-  "title": "Advanced Spring Boot Topics",
+  "n": 15,
+  "title": "Production-Ready Spring Boot & Security",
   "tasks": [
    {
-    "id": "d76",
-    "day": 76,
-    "text": "Global Exception Handling: `@ControllerAdvice`, `@ExceptionHandler`. Creating custom exception classes and handlers. Returning standardized error responses."
-   },
-   {
     "id": "d77",
-    "day": 77,
-    "text": "Validation: Bean Validation API (`javax.validation` / `jakarta.validation`). Using annotations like `@NotNull`, `@Size`, `@Email` on DTOs/Entities. Using `@Valid` in controller methods."
-   },
-   {
-    "id": "d78",
-    "day": 78,
-    "text": "Profiles: Managing environment-specific configurations using `@Profile` annotation and `application-{profile}.properties` files (e.g., `dev`, `test`, `prod`)."
+    "day": 71,
+    "text": "Global exception handling (`@ControllerAdvice`, `@ExceptionHandler`) with a standard error response. Bean Validation (`jakarta.validation`): `@NotNull`, `@Size`, `@Email`, and `@Valid` in controllers."
    },
    {
     "id": "d79",
-    "day": 79,
-    "text": "Introduction to Spring Boot Actuator: Exposing operational endpoints (`/actuator/health`, `/actuator/info`, `/actuator/metrics`, etc.). Configuration."
+    "day": 72,
+    "text": "Profiles: `@Profile` and `application-{profile}.properties` for `dev`, `test` and `prod`. Actuator: `/actuator/health`, `/actuator/info`, `/actuator/metrics`, and why not to expose everything."
    },
    {
     "id": "d80",
-    "day": 80,
+    "day": 73,
     "text": "Introduction to Spring Boot Testing: Dependencies (`spring-boot-starter-test`). JUnit 5 basics (`@Test`). `@SpringBootTest` for loading application context. Mocking dependencies using `@MockitoBean` (replaces `@MockBean`, deprecated since Spring Boot 3.4) and Mockito basics (`when`, `verify`)."
+   },
+   {
+    "id": "spring-security",
+    "day": 74,
+    "text": "Spring Security: authentication vs authorization, the filter chain, a `SecurityFilterChain` bean, `UserDetailsService`, `PasswordEncoder` (BCrypt), roles and `@PreAuthorize`."
+   },
+   {
+    "id": "spring-jwt",
+    "day": 75,
+    "text": "JWT: header, payload and signature, and why the payload is not secret. Stateless login flow, access vs refresh tokens, expiry and revocation. CSRF and CORS in one sentence each. OAuth2 in outline."
    },
    {
     "id": "w16-weekend-1",
@@ -765,11 +724,6 @@ window.PLAN = [
     "text": "Add validation (`@Valid` and validation annotations) to your API endpoints."
    },
    {
-    "id": "w16-weekend-3",
-    "group": "weekend",
-    "text": "Configure profiles (e.g., different DB settings for dev/test)."
-   },
-   {
     "id": "w16-weekend-4",
     "group": "weekend",
     "text": "Write basic unit tests for a Service class (plain Mockito: `@Mock` repository, `@InjectMocks` service)."
@@ -780,40 +734,112 @@ window.PLAN = [
     "text": "Write basic integration tests for a Controller endpoint (using `MockMvc`)."
    },
    {
-    "id": "w16-weekend-6",
+    "id": "security-weekend-1",
     "group": "weekend",
-    "text": "Explore available Actuator endpoints on your running application."
+    "text": "Protect the API with JWT login: one endpoint for any user, one for admins only. Test both."
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "title": "Microservices, Kafka & Docker",
+  "tasks": [
+   {
+    "id": "ms-basics",
+    "day": 76,
+    "text": "Microservices vs monolith: when each is the right choice. Splitting by business capability, a database per service, API gateway, service discovery, REST vs messaging."
+   },
+   {
+    "id": "ms-resilience",
+    "day": 77,
+    "text": "Failure between services: timeouts, retries with backoff, circuit breaker (Resilience4j), idempotent requests. Data across services: saga and transactional outbox."
+   },
+   {
+    "id": "ms-kafka",
+    "day": 78,
+    "text": "Kafka: topics, partitions, offsets, brokers, producers, consumer groups. Order is kept only within a partition. Kafka vs RabbitMQ in outline."
+   },
+   {
+    "id": "ms-spring-kafka",
+    "day": 79,
+    "text": "Kafka with Spring: `KafkaTemplate`, `@KafkaListener`. At-most-once, at-least-once and exactly-once delivery, idempotent consumers, retries and dead-letter topics."
+   },
+   {
+    "id": "ms-docker",
+    "day": 80,
+    "text": "Docker: image vs container, layers, a multi-stage `Dockerfile` for a Spring Boot app, Docker Compose. What Kubernetes adds (pods, deployments, services) and what a CI/CD pipeline does."
+   },
+   {
+    "id": "ms-weekend-1",
+    "group": "weekend",
+    "text": "Run your Spring Boot API and its database with Docker Compose."
+   },
+   {
+    "id": "ms-weekend-2",
+    "group": "weekend",
+    "text": "Publish an event to Kafka when a task is created, and consume it in a second small service."
+   },
+   {
+    "id": "ms-weekend-3",
+    "group": "weekend",
+    "text": "Make the consumer safe to run twice on the same event, and explain how it works."
    }
   ]
  },
  {
   "n": 17,
-  "title": "Complexity & Basic Data Structures",
+  "title": "Complexity, Arrays & Hashing",
   "tasks": [
    {
-    "id": "d81",
-    "day": 81,
-    "text": "Introduction to DSA: Why it matters for backend roles (efficiency, problem-solving). Interview context."
-   },
-   {
-    "id": "d82",
-    "day": 82,
-    "text": "Big O Notation: Define Time & Space Complexity. Analyze common complexities: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n), O(n!). Best/Average/Worst case."
-   },
-   {
     "id": "d83",
-    "day": 83,
-    "text": "Practice Complexity Analysis: Analyze simple loops, nested loops, recursive functions (e.g., factorial, fibonacci)."
+    "day": 81,
+    "text": "Big O for time and space: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n). Best, average and worst case. Analyze loops, nested loops and recursion.",
+    "problems": [
+     "contains-duplicate"
+    ]
    },
    {
     "id": "d84",
-    "day": 84,
-    "text": "Data Structures: Arrays (fixed size vs dynamic - `ArrayList`). Pros/Cons, Operations (access, search, insert, delete), Complexity. Practice: Array manipulation problems (LeetCode Easy - e.g., Two Sum, Max Subarray)."
+    "day": 82,
+    "text": "Arrays: fixed size vs `ArrayList`, the cost of each operation. Prefix and suffix passes, and Kadane's algorithm for the maximum subarray.",
+    "problems": [
+     "best-time-stock",
+     "product-array",
+     "maximum-subarray"
+    ]
    },
    {
-    "id": "d85",
+    "id": "d90",
+    "day": 83,
+    "text": "Hashing: hash functions, collisions (chaining, open addressing), `HashMap` and `HashSet` internals. Trading memory for speed.",
+    "problems": [
+     "two-sum",
+     "valid-anagram",
+     "group-anagrams",
+     "longest-consecutive"
+    ]
+   },
+   {
+    "id": "two-pointers",
+    "day": 84,
+    "text": "Two pointers: from both ends on sorted input, or slow and fast in one direction. Why it turns O(n^2) into O(n).",
+    "problems": [
+     "valid-palindrome",
+     "two-sum-ii",
+     "3sum",
+     "container-water"
+    ]
+   },
+   {
+    "id": "sliding-window",
     "day": 85,
-    "text": "Data Structures: Linked Lists (Singly, Doubly). Concept, Implementation (Node class), Operations (insert, delete, search), Complexity. Practice: Linked List problems (LeetCode Easy - e.g., Reverse Linked List, Detect Cycle)."
+    "text": "Sliding window: fixed vs variable size. Grow the right edge, shrink the left edge while the window is invalid, and track counts in a map.",
+    "problems": [
+     "longest-substring",
+     "longest-repeating",
+     "permutation-string",
+     "min-window"
+    ]
    },
    {
     "id": "w17-weekend-1",
@@ -821,193 +847,126 @@ window.PLAN = [
     "text": "Review Big O Notation concepts thoroughly."
    },
    {
-    "id": "w17-weekend-2",
-    "group": "weekend",
-    "text": "Review Arrays and Linked Lists (pros, cons, complexities)."
-   },
-   {
-    "id": "w17-weekend-3",
-    "group": "weekend",
-    "text": "Solve 5-10 LeetCode Easy problems focusing on Arrays and Linked Lists."
-   },
-   {
     "id": "w17-weekend-4",
     "group": "weekend",
-    "text": "Practice explaining the time/space complexity of your solutions."
+    "text": "Explain the time and space complexity of every solution you wrote this week, aloud."
+   },
+   {
+    "id": "matrix-weekend",
+    "group": "weekend",
+    "text": "Matrix and string practice: in-place rotation, traversal by layers, marking rows and columns.",
+    "problems": [
+     "rotate-image",
+     "spiral-matrix",
+     "set-zeroes",
+     "encode-decode"
+    ]
    }
   ]
  },
  {
   "n": 18,
-  "title": "Linear Data Structures & Hashing",
+  "title": "Linked Lists, Stacks & Queues",
   "tasks": [
    {
-    "id": "d86",
+    "id": "d85",
     "day": 86,
-    "text": "Data Structures: Stacks (LIFO). Concept, Operations (`push`, `pop`, `peek`), Implementation using Array or LinkedList. Use cases (function calls, undo, expression evaluation)."
+    "text": "Linked lists: singly and doubly linked, `Node` class, insert, delete, search. Iterative reversal, dummy head nodes.",
+    "problems": [
+     "reverse-ll",
+     "merge-sorted-ll",
+     "ll-cycle"
+    ]
+   },
+   {
+    "id": "ll-advanced",
+    "day": 87,
+    "text": "Harder linked lists: fast and slow pointers, finding the middle, combining techniques. An LRU cache from a hash map and a doubly linked list.",
+    "problems": [
+     "remove-nth",
+     "reorder-list",
+     "lru-cache"
+    ]
+   },
+   {
+    "id": "d86",
+    "day": 88,
+    "text": "Data Structures: Stacks (LIFO). Concept, Operations (`push`, `pop`, `peek`), Implementation using Array or LinkedList. Use cases (function calls, undo, expression evaluation).",
+    "problems": [
+     "valid-parentheses",
+     "min-stack"
+    ]
    },
    {
     "id": "d87",
-    "day": 87,
-    "text": "Practice: Stack problems (LeetCode Easy/Medium - e.g., Valid Parentheses, Min Stack)."
-   },
-   {
-    "id": "d88",
-    "day": 88,
-    "text": "Data Structures: Queues (FIFO). Concept, Operations (`enqueue`, `dequeue`, `peek`), Implementation using Array (circular) or LinkedList. Use cases (BFS, task scheduling)."
+    "day": 89,
+    "text": "Monotonic stack: finding the next greater or smaller element in O(n). Evaluating expressions with a stack.",
+    "problems": [
+     "eval-rpn",
+     "daily-temp",
+     "largest-rectangle"
+    ]
    },
    {
     "id": "d89",
-    "day": 89,
-    "text": "Practice: Queue problems (LeetCode Easy/Medium - e.g., Implement Stack using Queues, Number of Recent Calls). Deques (`ArrayDeque`)."
-   },
-   {
-    "id": "d90",
     "day": 90,
-    "text": "Hashing: Concept of Hash Functions (good properties), Collision Resolution (Separate Chaining, Open Addressing - Linear/Quadratic Probing). `HashMap`/`HashSet` internals revisited. Practice: HashMap/Set problems (LeetCode Easy/Medium - e.g., Contains Duplicate, Group Anagrams)."
+    "text": "Queues (FIFO): `enqueue`, `dequeue`, `peek`, circular arrays, `ArrayDeque`. Use cases (BFS, task scheduling). A deque for the sliding window maximum.",
+    "problems": [
+     "sliding-max"
+    ]
    },
    {
     "id": "w18-weekend-1",
     "group": "weekend",
-    "text": "Review Stacks, Queues, Deques, Hashing concepts."
+    "text": "Review linked lists, stacks, queues and deques, and when to use each."
    },
    {
     "id": "w18-weekend-2",
     "group": "weekend",
     "text": "Implement Stack and Queue from scratch (using Array/LinkedList)."
-   },
-   {
-    "id": "w18-weekend-3",
-    "group": "weekend",
-    "text": "Solve 5-10 LeetCode Easy/Medium problems using these data structures. Focus on identifying when to use which."
    }
   ]
  },
  {
   "n": 19,
-  "title": "Trees (Part 1)",
+  "title": "Sorting & Binary Search",
   "tasks": [
-   {
-    "id": "d91",
-    "day": 91,
-    "text": "Intro to Trees: Terminology (Root, Node, Edge, Parent, Child, Leaf, Height, Depth, Subtree). Types (Binary Tree, N-ary Tree)."
-   },
-   {
-    "id": "d92",
-    "day": 92,
-    "text": "Binary Search Trees (BST): Definition, Properties (left < root < right). Operations: Search, Insert, Delete (conceptual understanding of cases). Complexity."
-   },
-   {
-    "id": "d93",
-    "day": 93,
-    "text": "Practice Implementing BST Operations (Search, Insert) in Java."
-   },
-   {
-    "id": "d94",
-    "day": 94,
-    "text": "Tree Traversals: Depth-First Search (DFS) - In-order, Pre-order, Post-order. Recursive and Iterative (using Stack) implementations."
-   },
-   {
-    "id": "d95",
-    "day": 95,
-    "text": "Practice: BST and Traversal problems (LeetCode Easy/Medium - e.g., Validate BST, Max Depth of Binary Tree, Inorder Traversal)."
-   },
-   {
-    "id": "w19-weekend-1",
-    "group": "weekend",
-    "text": "Review Tree terminology, BST properties, and DFS traversals (In/Pre/Post)."
-   },
-   {
-    "id": "w19-weekend-2",
-    "group": "weekend",
-    "text": "Implement DFS traversals both recursively and iteratively."
-   },
-   {
-    "id": "w19-weekend-3",
-    "group": "weekend",
-    "text": "Solve LeetCode problems involving BST operations and traversals."
-   }
-  ]
- },
- {
-  "n": 20,
-  "title": "Trees (Part 2) & Heaps",
-  "tasks": [
-   {
-    "id": "d96",
-    "day": 96,
-    "text": "Tree Traversals: Breadth-First Search (BFS) / Level-order Traversal (using Queue). Implementation."
-   },
-   {
-    "id": "d97",
-    "day": 97,
-    "text": "Balanced Trees: Concept only - Why needed? Examples (AVL, Red-Black Tree - understand they exist to maintain O(log n) operations). Not usually required to implement in interviews."
-   },
-   {
-    "id": "d98",
-    "day": 98,
-    "text": "Heaps (Binary Heap): Concept (Min-Heap, Max-Heap), Properties (Complete Binary Tree, Heap Property). Implementation using Arrays. Operations: Insert (`siftUp`), Extract-Min/Max (`siftDown`), Heapify. Complexity."
-   },
-   {
-    "id": "d99",
-    "day": 99,
-    "text": "Priority Queues: Concept. Implementation using Heaps. Java `PriorityQueue` class usage and customization (Comparator)."
-   },
-   {
-    "id": "d100",
-    "day": 100,
-    "text": "Practice: Heap/Priority Queue problems (LeetCode Medium - e.g., Kth Largest Element in an Array, Top K Frequent Elements, Merge K Sorted Lists)."
-   },
-   {
-    "id": "w20-weekend-1",
-    "group": "weekend",
-    "text": "Review BFS/Level-order traversal."
-   },
-   {
-    "id": "w20-weekend-2",
-    "group": "weekend",
-    "text": "Review Heap concepts, operations, and implementation using arrays."
-   },
-   {
-    "id": "w20-weekend-3",
-    "group": "weekend",
-    "text": "Review Priority Queues and Java's `PriorityQueue`."
-   },
-   {
-    "id": "w20-weekend-4",
-    "group": "weekend",
-    "text": "Solve LeetCode Medium problems related to BFS, Heaps, Priority Queues."
-   }
-  ]
- },
- {
-  "n": 21,
-  "title": "Sorting & Searching Algorithms",
-  "tasks": [
-   {
-    "id": "d101",
-    "day": 101,
-    "text": "Simple Sorting Algorithms: Bubble Sort, Selection Sort, Insertion Sort. Implementation, Time/Space Complexity (O(n^2)). Best case for Insertion Sort."
-   },
    {
     "id": "d102",
-    "day": 102,
-    "text": "Efficient Sorting Algorithms: Merge Sort. Divide and Conquer strategy. Implementation (recursive), Time/Space Complexity (O(n log n), O(n) space). Stable sort."
+    "day": 91,
+    "text": "Bubble, selection and insertion sort: O(n^2), and insertion sort's best case. Merge sort: divide and conquer, O(n log n) time, O(n) space, stable."
    },
    {
     "id": "d103",
-    "day": 103,
-    "text": "Efficient Sorting Algorithms: Quick Sort. Divide and Conquer strategy. Implementation (recursive, partitioning), Time/Space Complexity (Average O(n log n), Worst O(n^2)), In-place sort (O(log n) space for recursion stack). Pivot selection impact."
+    "day": 92,
+    "text": "Efficient Sorting Algorithms: Quick Sort. Divide and Conquer strategy. Implementation (recursive, partitioning), Time/Space Complexity (Average O(n log n), Worst O(n^2)), In-place sort (O(log n) space for recursion stack). Pivot selection impact. Quickselect finds the kth largest in O(n) on average.",
+    "problems": [
+     "kth-largest-array"
+    ]
    },
    {
     "id": "d104",
-    "day": 104,
-    "text": "Comparison of Sorting Algorithms. Heap Sort (using Heap knowledge). Java's built-in sorts: `Arrays.sort()` on primitives uses dual-pivot quicksort; `Collections.sort()` and object arrays use TimSort (stable). When to use which?"
+    "day": 93,
+    "text": "Comparing sorting algorithms: time, space and stability. Java's built-in sorts: `Arrays.sort()` on primitives uses dual-pivot quicksort; `Collections.sort()` and object arrays use TimSort (stable). When to use which?"
    },
    {
     "id": "d105",
-    "day": 105,
-    "text": "Searching Algorithms: Linear Search (O(n)). Binary Search (O(log n) - requires sorted array). Implementation (iterative, recursive). Practice: Binary Search problems (LeetCode Easy/Medium - e.g., Search Insert Position, Find Minimum in Rotated Sorted Array)."
+    "day": 94,
+    "text": "Binary search: O(log n) on sorted input, iterative and recursive. Getting the boundaries and the stop condition right.",
+    "problems": [
+     "binary-search",
+     "search-2d"
+    ]
+   },
+   {
+    "id": "binary-search-answer",
+    "day": 95,
+    "text": "Binary search variations: rotated arrays, and searching the answer range (\"what is the smallest speed that works?\").",
+    "problems": [
+     "find-min-rotated",
+     "search-rotated",
+     "koko-bananas"
+    ]
    },
    {
     "id": "w21-weekend-1",
@@ -1023,52 +982,135 @@ window.PLAN = [
     "id": "w21-weekend-3",
     "group": "weekend",
     "text": "Review Binary Search implementation details (handling indices, termination condition)."
-   },
-   {
-    "id": "w21-weekend-4",
-    "group": "weekend",
-    "text": "Solve LeetCode problems requiring sorting or binary search (including variations on BS)."
    }
   ]
  },
  {
-  "n": 22,
-  "title": "Graphs",
+  "n": 20,
+  "title": "Trees, Heaps & Tries",
+  "tasks": [
+   {
+    "id": "d94",
+    "day": 96,
+    "text": "Trees: terminology, height, depth. Depth-first traversals: in-order, pre-order, post-order, recursive and with a stack.",
+    "problems": [
+     "invert-tree",
+     "max-depth",
+     "same-tree",
+     "subtree"
+    ]
+   },
+   {
+    "id": "d95",
+    "day": 97,
+    "text": "Binary search trees: left < root < right. Search, insert, delete, and why in-order traversal is sorted. Balanced trees (AVL, red-black): why they exist.",
+    "problems": [
+     "validate-bst",
+     "kth-smallest",
+     "lca-bst"
+    ]
+   },
+   {
+    "id": "d96",
+    "day": 98,
+    "text": "Breadth-first (level-order) traversal with a queue, one level at a time.",
+    "problems": [
+     "level-order",
+     "right-side"
+    ]
+   },
+   {
+    "id": "d100",
+    "day": 99,
+    "text": "Heaps: min and max heap, array layout, sift up and sift down, heapify, heap sort. Java's `PriorityQueue` with a `Comparator`. The top-K and two-heaps patterns.",
+    "problems": [
+     "top-k-frequent",
+     "merge-k",
+     "median-stream"
+    ]
+   },
+   {
+    "id": "tries",
+    "day": 100,
+    "text": "Tries: prefix trees, insert, search and prefix search. When a trie beats a hash set (autocomplete, wildcard search).",
+    "problems": [
+     "implement-trie",
+     "add-search"
+    ]
+   },
+   {
+    "id": "w19-weekend-2",
+    "group": "weekend",
+    "text": "Implement DFS traversals both recursively and iteratively."
+   },
+   {
+    "id": "w20-weekend-2",
+    "group": "weekend",
+    "text": "Review heap operations and Java's `PriorityQueue`."
+   },
+   {
+    "id": "trees-weekend",
+    "group": "weekend",
+    "text": "Harder tree problems: rebuild a tree from traversals, path sums, serialization.",
+    "problems": [
+     "build-tree",
+     "max-path-sum",
+     "serialize-tree"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "title": "Graphs & Backtracking",
   "tasks": [
    {
     "id": "d106",
-    "day": 106,
-    "text": "Intro to Graphs: Terminology (Vertex, Edge, Directed, Undirected, Weighted, Cycle). Representation: Adjacency Matrix vs Adjacency List (Pros/Cons, Implementation)."
-   },
-   {
-    "id": "d107",
-    "day": 107,
-    "text": "Graph Traversal: Breadth-First Search (BFS). Algorithm (using Queue). Use Cases (shortest path in unweighted graph, level order traversal). Implementation."
+    "day": 101,
+    "text": "Intro to Graphs: Terminology (Vertex, Edge, Directed, Undirected, Weighted, Cycle). Representation: Adjacency Matrix vs Adjacency List (Pros/Cons, Implementation).",
+    "problems": [
+     "clone-graph"
+    ]
    },
    {
     "id": "d108",
-    "day": 108,
-    "text": "Practice: BFS problems (LeetCode Medium - e.g., Number of Islands, Rotting Oranges)."
-   },
-   {
-    "id": "d109",
-    "day": 109,
-    "text": "Graph Traversal: Depth-First Search (DFS). Algorithm (using Stack - iterative, or Recursion). Use Cases (cycle detection, connected components, topological sort). Implementation."
+    "day": 102,
+    "text": "Breadth-first search on graphs: shortest path in an unweighted graph, grids as graphs, starting from many sources at once.",
+    "problems": [
+     "num-islands",
+     "rotting-oranges",
+     "pacific-atlantic"
+    ]
    },
    {
     "id": "d110",
-    "day": 110,
-    "text": "Practice: DFS problems (LeetCode Medium - e.g., Course Schedule, Clone Graph)."
+    "day": 103,
+    "text": "Depth-first search on graphs: connected components, cycle detection, topological sort.",
+    "problems": [
+     "course-schedule",
+     "connected-components",
+     "valid-tree"
+    ]
    },
    {
-    "id": "w22-weekend-1",
-    "group": "weekend",
-    "text": "Review Graph terminology, representations (Adj List preferred for sparse graphs)."
+    "id": "backtracking-1",
+    "day": 104,
+    "text": "Backtracking: choose, explore, undo. The decision tree behind subsets, combinations and permutations, and its complexity.",
+    "problems": [
+     "subsets",
+     "combination-sum",
+     "permutations"
+    ]
    },
    {
-    "id": "w22-weekend-2",
-    "group": "weekend",
-    "text": "Review BFS and DFS algorithms (implementations, complexities, use cases)."
+    "id": "backtracking-2",
+    "day": 105,
+    "text": "Backtracking with constraints: prune early, mark and unmark visited cells, skip duplicates.",
+    "problems": [
+     "word-search",
+     "palindrome-partitioning",
+     "n-queens"
+    ]
    },
    {
     "id": "w22-weekend-3",
@@ -1076,9 +1118,102 @@ window.PLAN = [
     "text": "Implement both BFS and DFS traversals (iterative & recursive for DFS)."
    },
    {
-    "id": "w22-weekend-4",
+    "id": "graphs-weekend",
     "group": "weekend",
-    "text": "Solve LeetCode Medium graph problems (mix of BFS/DFS)."
+    "text": "Know the next tools: union-find, and Dijkstra with a priority queue.",
+    "problems": [
+     "redundant-conn",
+     "network-delay-time"
+    ]
+   },
+   {
+    "id": "graphs-weekend-2",
+    "group": "weekend",
+    "text": "Hard mix: a trie with backtracking, and topological sort on letters.",
+    "problems": [
+     "word-search-ii",
+     "alien-dict"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "title": "Dynamic Programming, Greedy & Intervals",
+  "tasks": [
+   {
+    "id": "dp-1",
+    "day": 106,
+    "text": "Dynamic programming: overlapping subproblems and optimal substructure. From recursion to memoization to a table to two variables.",
+    "problems": [
+     "climbing-stairs",
+     "house-robber",
+     "house-robber-ii",
+     "decode-ways"
+    ]
+   },
+   {
+    "id": "dp-2",
+    "day": 107,
+    "text": "Choose-or-skip problems: unbounded and 0/1 knapsack, longest increasing subsequence. Define the state in one sentence before writing code.",
+    "problems": [
+     "coin-change",
+     "word-break",
+     "lis",
+     "partition-equal"
+    ]
+   },
+   {
+    "id": "dp-3",
+    "day": 108,
+    "text": "Two-dimensional DP: grids, two strings, and palindromes that expand from the center.",
+    "problems": [
+     "unique-paths",
+     "lcs",
+     "palindromic-substrings",
+     "longest-palindromic-substring"
+    ]
+   },
+   {
+    "id": "greedy",
+    "day": 109,
+    "text": "Greedy algorithms: when the best local choice is safe, and how to find a counterexample when it is not.",
+    "problems": [
+     "jump-game",
+     "gas-station"
+    ]
+   },
+   {
+    "id": "intervals",
+    "day": 110,
+    "text": "Intervals: sort by start or end, merge overlaps, count how many overlap at once with a heap.",
+    "problems": [
+     "insert-interval",
+     "merge-intervals",
+     "non-overlap",
+     "meeting-rooms",
+     "meeting-rooms-ii"
+    ]
+   },
+   {
+    "id": "dp-weekend",
+    "group": "weekend",
+    "text": "Re-solve this week's DP problems from a blank page, then try one new one.",
+    "problems": [
+     "max-product-subarray"
+    ]
+   },
+   {
+    "id": "bits-weekend",
+    "group": "weekend",
+    "text": "Bit manipulation in one sitting: AND, OR, XOR, shifts, and the `n & (n - 1)` trick.",
+    "problems": [
+     "number-1-bits",
+     "counting-bits",
+     "reverse-bits",
+     "missing-number",
+     "sum-two-int"
+    ]
    }
   ]
  },

@@ -25,12 +25,13 @@ function parsePlan(md) {
     } else if (week && (m = line.match(/^\*\s+\*\*(.+?):\*\*\s*$/))) {
       group = /daily/i.test(m[1]) ? "daily" : "weekend";
     } else if (week && (m = line.match(/^\s*\*\s+\[ \]\s+(.+)/))) {
-      const day = m[1].match(/^\*\*Day (\d+):\*\*\s*(.+)/);
-      if (day) week.tasks.push({ id: `d${day[1]}`, day: +day[1], text: day[2].trim() });
-      else {
-        const k = week.tasks.filter((t) => t.group === group).length + 1;
-        week.tasks.push({ id: `w${week.n}-${group}-${k}`, group, text: m[1].trim() });
-      }
+      // "text <!-- permanent-id: problem-id problem-id -->"
+      const c = m[1].match(/^(.*?)\s*<!--\s*([\w-]+)(?::\s*([\w -]+?))?\s*-->\s*$/);
+      if (!c) throw new Error(`Week ${week.n}: task needs an id comment at the end: ${m[1]}`);
+      const day = c[1].match(/^\*\*Day (\d+):\*\*\s*(.+)/);
+      const task = day ? { id: c[2], day: +day[1], text: day[2] } : { id: c[2], group, text: c[1] };
+      if (c[3]) task.problems = c[3].split(/\s+/);
+      week.tasks.push(task);
     } else if (/^(#{1,4} |---)/.test(line)) week = undefined;
   }
   return weeks;
@@ -40,6 +41,16 @@ const weeks = parsePlan(read("resources/interview_plan.md"));
 const days = weeks.flatMap((w) => w.tasks).filter((t) => t.day).map((t) => t.day);
 if (weeks.length !== 24 || days.length !== 120 || days.some((d, i) => d !== i + 1))
   throw new Error(`Plan should have 24 weeks and days 1-120 in order; found ${weeks.length} weeks, ${days.length} days`);
+
+const tasks = weeks.flatMap((w) => w.tasks);
+const seen = new Set();
+for (const t of tasks) {
+  if (seen.has(t.id)) throw new Error(`Task id used twice: ${t.id}`);
+  seen.add(t.id);
+}
+const known = new Set(load("data/problems.js").PROBLEMS.flatMap((c) => c.items.map((p) => p[0])));
+const unknown = tasks.flatMap((t) => t.problems || []).filter((p) => !known.has(p));
+if (unknown.length) throw new Error(`Not in data/problems.js: ${unknown.join(", ")}`);
 
 const planJs =
   "// Generated from resources/interview_plan.md by scripts/build.mjs. Do not edit.\n" +

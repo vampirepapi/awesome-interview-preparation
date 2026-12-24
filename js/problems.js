@@ -79,3 +79,4 @@ $("#random").addEventListener("click", () => {
   row.querySelector(".p").focus();
 });
 render();
+addEventListener("pageshow", (e) => e.persisted && location.reload()); // Pick up ticks made in the plan.

@@ -24,9 +24,9 @@
 </div>
 <main>
 <div class="head">
-  <div><h1>Study plan</h1><p>120 study days in order, with review tasks for each weekend. Go at your own pace.</p>
+  <div><h1>Study plan</h1><p>120 study days in order, with LeetCode problems on the days that teach them. Go at your own pace.</p>
     <button class="btn main" id="continue" type="button">Continue</button></div>
-  <div class="card score"><strong id="done"></strong> <span class="dim">/ 210 tasks done</span><div class="bar"><i id="fill"></i></div>
+  <div class="card score"><strong id="done"></strong> <span class="dim">/ <span id="total"></span> tasks done</span><div class="bar"><i id="fill"></i></div>
     <p style="margin:0">Your next week is open below.</p></div>
 </div>
 <div id="weeks"></div>
@@ -41,6 +41,7 @@
 </footer>
 <script src="data/plan.js"></script>
 <script src="data/resources.js"></script>
+<script src="data/problems.js"></script>
 <script src="js/common.js"></script>
 <script src="js/plan.js"></script>
 </body>
