@@ -21,14 +21,15 @@ const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*(
 const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0);
 
 const LINES = [
-  { id: "java", name: "Java", from: 1, to: 6 },
-  { id: "solid", name: "SOLID", from: 7, to: 8 },
-  { id: "patterns", name: "Design patterns", from: 9, to: 12 },
-  { id: "spring", name: "Spring Boot", from: 13, to: 16 },
+  { id: "java", name: "Java and the JVM", from: 1, to: 7 },
+  { id: "patterns", name: "SOLID and design patterns", from: 8, to: 10 },
+  { id: "databases", name: "SQL and databases", from: 11, to: 11 },
+  { id: "spring", name: "Spring Boot", from: 12, to: 15 },
+  { id: "microservices", name: "Microservices, Kafka and Docker", from: 16, to: 16 },
   { id: "dsa", name: "Data structures and algorithms", from: 17, to: 22 },
   { id: "interview", name: "System design and interviews", from: 23, to: 24 },
 ];
-const lineOf = (week) => LINES.find((l) => week >= l.from && week <= l.to);
+const span = (a, b) => (a === b ? `Week ${a}` : `Weeks ${a} to ${b}`);
 
 
 const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';

@@ -17,11 +17,12 @@ Progress is saved in your browser only. Use **Back up progress** in the footer t
 
 | Weeks | Topic |
 |---|---|
-| 1–6 | Core Java, Java 8, concurrency |
-| 7–8 | SOLID principles |
-| 9–12 | Design patterns |
-| 13–16 | Spring Boot |
-| 17–22 | Data structures and algorithms |
+| 1–7 | Core Java, Java 8, concurrency, the JVM, modern Java |
+| 8–10 | SOLID principles and design patterns |
+| 11 | SQL and databases |
+| 12–15 | Spring Boot, JPA, transactions, security |
+| 16 | Microservices, Kafka, Docker |
+| 17–22 | Data structures and algorithms, with linked LeetCode problems |
 | 23–24 | System design, behavioral and mock interviews |
 
 ## Resources
@@ -47,18 +48,44 @@ Progress is saved in your browser only. Use **Back up progress** in the footer t
 - [Java 8 New Features in Simple Way](https://www.udemy.com/course/java-8-new-features-in-simple-way/) (paid)
 - [GeeksforGeeks Java 8 features](https://www.geeksforgeeks.org/java-8-features/)
 
+**JVM and modern Java**
+
+- [Dev.java: getting to know the JVM](https://dev.java/learn/jvm/): Official
+- [Dev.java: JVM memory management and garbage collectors](https://dev.java/learn/jvm/tool/garbage-collection/): Official
+- [Dev.java tutorials](https://dev.java/learn/): Official. Covers newer features such as virtual threads
+
+### SQL and databases
+
+**SQL**
+
+- [SQLBolt](https://sqlbolt.com/): Short interactive lessons, including joins
+- [Use The Index, Luke](https://use-the-index-luke.com/): Indexing explained for developers
+- [PostgreSQL docs: transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html): Official
+
 ### Spring and Spring Boot
 
 **Learn**
 
 - [Spring Boot and Spring Framework Tutorial for Beginners](https://www.udemy.com/course/spring-boot-and-spring-framework-tutorial-for-beginners/) (paid)
 - [Spring Boot playlist](https://youtube.com/playlist?list=PL0zysOflRCelmjxj-g4jLr3WKraSU_e8q)
+- [Spring Security architecture](https://docs.spring.io/spring-security/reference/servlet/architecture.html): Official. How the filter chain works
 - [Spring Boot post on LinkedIn](https://lnkd.in/gz2A5ih2)
 
 **Interview questions**
 
 - [Spring interview guide](https://vampirepapi.hashnode.dev/series/spring-interview-guide): Compilation of the most asked questions
 - [Spring Interview Questions and Answers](https://www.udemy.com/course/spring-interview-questions-and-answers/) (paid): Important
+
+### Microservices, Kafka and Docker
+
+**Microservices**
+
+- [Microservices.io patterns](https://microservices.io/patterns/index.html): Circuit breaker, saga, outbox and more
+
+**Tools**
+
+- [Kafka introduction](https://kafka.apache.org/intro/): Official
+- [Docker: build and share a containerized app](https://docs.docker.com/get-started/02_our_app): Official
 
 ### Data structures and algorithms
 
@@ -80,7 +107,7 @@ Progress is saved in your browser only. Use **Back up progress** in the footer t
 
 **Low-level design**
 
-- [SOLID principles and design patterns playlist](https://youtube.com/playlist?list=PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW): Also useful for weeks 7 to 12
+- [SOLID principles and design patterns playlist](https://youtube.com/playlist?list=PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW): Also useful for weeks 8 to 10
 - [LLD prep on LinkedIn](https://www.linkedin.com/posts/revanthmurigipudi_lld-prep-revanth-murigipudi-activity-6926442005560532992-EJqt/): Good if you're new to LLD
 - [Awesome Low Level Design](https://github.com/ashishps1/awesome-low-level-design)
 - [LLD problems playlist](https://www.youtube.com/playlist?list=PL12BCqE-Lp650Cg6FZW7SoZwN8Rw1WJI7): LLD problems explained simply
@@ -117,5 +144,7 @@ Open `index.html` in a browser. There is nothing to install.
 | Resources | `data/resources.js` | `node scripts/build.mjs` |
 | The study plan | `resources/interview_plan.md` | `node scripts/build.mjs` |
 | Problems | `data/problems.js` | nothing |
+
+Each task in the plan ends with a hidden comment holding its permanent id and its linked problems. Reword or move tasks freely, but never change an id: saved progress depends on it.
 
 The build script needs Node and has no dependencies. Pushing to `main` deploys to GitHub Pages, and the deploy stops if you forgot to run it.

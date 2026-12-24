@@ -10,11 +10,13 @@
   --accent-ink: #17181a;
   --focus: light-dark(#0a5fc0, #7db5ff);
   --java: light-dark(#d0202f, #ff6b73);
+  --databases: light-dark(#0b7a85, #4cc7d3);
+  --microservices: light-dark(#a82a6b, #f08abb);
   --solid: light-dark(#b85900, #ffa24a);
   --patterns: light-dark(#7a3fb0, #bd8bf0);
   --spring: light-dark(#187f3e, #58c97f);
   --dsa: light-dark(#0a5fc0, #64a8ff);
-  --interview: light-dark(#0b7a85, #4cc7d3);
+  --interview: light-dark(#55565a, #c3c6cc);
   --design: var(--interview);
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -97,6 +99,12 @@ details[open] > .line svg { transform: rotate(90deg); }
 .task { display: flex; gap: 12px; padding-block: 9px; cursor: pointer; }
 .task input { margin-top: 1px; }
 .task:has(:checked) span { color: var(--dim); }
+.linked { margin: 0 0 8px 32px; border-left: 2px solid var(--rule); padding-left: 12px; }
+.linked li { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.linked label { flex: none; display: grid; place-items: center; width: 32px; height: 44px; cursor: pointer; }
+.linked a { flex: 1; font-weight: 600; text-decoration: none; padding-block: 8px; }
+.linked a:hover { text-decoration: underline; }
+.linked .diff { flex: none; }
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
 .links li { padding-block: 6px; }
 .links a { font-weight: 600; }
@@ -145,4 +153,5 @@ details[open] > .line svg { transform: rotate(90deg); }
   .prob { grid-template-columns: 34px minmax(0, 1fr) 60px 44px; }
   .prob .v { display: none; }
   .in { padding-inline: 14px; }
+  .linked { margin-left: 9px; padding-left: 10px; }
 }

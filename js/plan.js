@@ -1,16 +1,22 @@
-const done = store.get(KEYS.plan);
+const done = store.get(KEYS.plan), solved = store.get(KEYS.problems);
+const problems = new Map(PROBLEMS.flatMap((c) => c.items).map((p) => [p[0], p]));
 const all = PLAN.flatMap((w) => w.tasks);
 const count = (tasks) => tasks.filter((t) => done.has(t.id)).length;
 const weeksOf = (l) => PLAN.filter((w) => w.n >= l.from && w.n <= l.to);
 const GROUPS = [["Weekdays", (t) => t.day], ["Every day this week", (t) => t.group === "daily"], ["Weekend", (t) => t.group === "weekend"]];
 
-// Which resource topics to show inside each stage. The playlist noted for weeks 7 to 12 covers SOLID and patterns.
+// Which resource topics to show inside each stage.
 const topic = (id) => RESOURCES.find((r) => r.id === id).groups.flatMap((g) => g.items);
-const solidList = topic("design").filter((r) => /weeks 7 to 12/.test(r.note || ""));
-const HELP = { java: topic("java"), solid: solidList, patterns: solidList, spring: topic("spring"), dsa: topic("dsa"), interview: [...topic("design"), ...topic("interview")] };
+const HELP = { patterns: topic("design").filter((r) => r.also === "patterns"), interview: [...topic("design"), ...topic("interview")] };
+for (const l of LINES) HELP[l.id] ??= topic(l.id);
 
+const problem = (id) => {
+  const p = problems.get(id);
+  return `<li><label><input type="checkbox" data-prob="${id}"${solved.has(id) ? " checked" : ""}><span class="sr">Solved ${esc(p[1])}</span></label>
+    <a href="${leetcode(p)}" target="_blank" rel="noopener">${esc(p[1])}</a><span class="diff ${p[2]}">${p[2]}</span></li>`;
+};
 const task = (t) => `<li><label class="task"><input type="checkbox" id="${t.id}"${done.has(t.id) ? " checked" : ""}>
-  <span>${t.day ? `<b>Day ${t.day}.</b> ` : ""}${md(t.text)}</span></label></li>`;
+  <span>${t.day ? `<b>Day ${t.day}.</b> ` : ""}${md(t.text)}</span></label>${t.problems ? `<ul class="linked" aria-label="Problems to practise">${t.problems.map(problem).join("")}</ul>` : ""}</li>`;
 
 $("#weeks").innerHTML = LINES.map((l) => `
   <h2 class="stage" id="${l.id}" style="--c:var(--${l.id})">${l.name}<span data-stage="${l.id}"></span></h2>
@@ -32,6 +38,7 @@ function show(week) {
 
 function update() {
   $("#done").textContent = count(all);
+  $("#total").textContent = all.length;
   $("#fill").style.width = `${pct(count(all), all.length)}%`;
   for (const w of PLAN) {
     const s = $(`#week-${w.n} > summary`);
@@ -48,8 +55,10 @@ function update() {
 }
 
 $("#weeks").addEventListener("change", (e) => {
-  e.target.checked ? done.add(e.target.id) : done.delete(e.target.id);
-  store.set(KEYS.plan, done);
+  const id = e.target.dataset.prob;
+  const [key, set] = id ? [KEYS.problems, solved] : [KEYS.plan, done]; // Problems share their ticks with ShitCode.
+  e.target.checked ? set.add(id || e.target.id) : set.delete(id || e.target.id);
+  store.set(key, set);
   update();
 });
 $("#continue").addEventListener("click", () => {
@@ -70,6 +79,7 @@ function openHash() {
   }
 }
 addEventListener("hashchange", openHash);
+addEventListener("pageshow", (e) => e.persisted && location.reload()); // Pick up ticks made on ShitCode.
 update();
 const next = nextTask(done);
 if (location.hash) openHash();
