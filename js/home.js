@@ -23,12 +23,16 @@ function render() {
   $("#mark-task")?.addEventListener("click", () => { store.set(KEYS.plan, store.get(KEYS.plan).add(t.id)); render(); $("#mark-task")?.focus(); });
   $("#mark-prob")?.addEventListener("click", () => { store.set(KEYS.problems, store.get(KEYS.problems).add(p[0])); render(); $("#mark-prob")?.focus(); });
 
+  const qs = QUESTIONS.flatMap((w) => w.items), reviews = recall.get();
+  const due = qs.filter((x) => recall.due(reviews, x.id)).length;
+
   $("#totals").textContent = `${nDone} of ${tasks.length} tasks done`;
   $("#topics").innerHTML = LINES.map((l) => {
     const ts = PLAN.filter((w) => w.n >= l.from && w.n <= l.to).flatMap((w) => w.tasks);
     return `<li class="row"><a class="line" href="plan.html#${l.id}">
       <span><b>${l.name}</b><small>${span(l.from, l.to)}</small></span>${meter(ts.filter((x) => done.has(x.id)).length, ts.length)}</a></li>`;
-  }).join("") + `<li class="row"><a class="line" href="shitcode.html"><span><b>LeetCode problems</b><small>Blind 75 and NeetCode 150</small></span>${meter(nSolved, all.length)}</a></li>`;
+  }).join("") + `<li class="row"><a class="line" href="questions.html"><span><b>Interview questions</b><small>${due ? `${due} to review today` : "Test yourself on what you've studied"}</small></span>${meter(qs.filter((x) => reviews[x.id]?.[0]).length, qs.length)}</a></li>`
+  + `<li class="row"><a class="line" href="shitcode.html"><span><b>LeetCode problems</b><small>Blind 75 and NeetCode 150</small></span>${meter(nSolved, all.length)}</a></li>`;
 }
 addEventListener("pageshow", (e) => e.persisted && render());
 render();

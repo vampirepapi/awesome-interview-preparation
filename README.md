@@ -2,13 +2,14 @@
 
 A 24-week route to Java backend interviews, for people with around 3 years of experience and about 2 hours a day.
 
-It's a small static site with four pages:
+It's a small static site with five pages:
 
 | Page | What it does |
 |---|---|
 | [`index.html`](index.html) | Your next study task, your next problem, and progress by topic |
 | [`plan.html`](plan.html) | All 24 weeks as a checklist, with resources for each stage |
 | [`shitcode.html`](shitcode.html) | ShitCode, a tracker for the Blind 75 and NeetCode 150 |
+| [`questions.html`](questions.html) | Interview questions to test yourself, with spaced review ([read them all](resources/interview_questions.md)) |
 | [`resources.html`](resources.html) | Every learning resource, with search |
 
 Progress is saved in your browser only. Use **Back up progress** in the footer to move it to another device.
@@ -143,6 +144,7 @@ Open `index.html` in a browser. There is nothing to install.
 |---|---|---|
 | Resources | `data/resources.js` | `node scripts/build.mjs` |
 | The study plan | `resources/interview_plan.md` | `node scripts/build.mjs` |
+| Interview questions | `data/questions.js` | `node scripts/build.mjs` |
 | Problems | `data/problems.js` | nothing |
 
 Each task in the plan ends with a hidden comment holding its permanent id and its linked problems. Reword or move tasks freely, but never change an id: saved progress depends on it.

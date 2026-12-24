@@ -1,7 +1,8 @@
-// Regenerates the two derived files. No dependencies: `node scripts/build.mjs`
+// Regenerates the derived files. No dependencies: `node scripts/build.mjs`
 //   resources/interview_plan.md -> data/plan.js
 //   data/resources.js           -> the resource list inside README.md
-// `--check` changes nothing and fails if either file is out of date.
+//   data/questions.js           -> resources/interview_questions.md
+// `--check` changes nothing and fails if any of them is out of date.
 import { readFileSync, writeFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -52,6 +53,19 @@ const known = new Set(load("data/problems.js").PROBLEMS.flatMap((c) => c.items.m
 const unknown = tasks.flatMap((t) => t.problems || []).filter((p) => !known.has(p));
 if (unknown.length) throw new Error(`Not in data/problems.js: ${unknown.join(", ")}`);
 
+const bank = load("data/questions.js").QUESTIONS;
+const qids = new Set();
+for (const w of bank) for (const x of w.items) {
+  if (!weeks[w.week - 1]) throw new Error(`Questions for a week that doesn't exist: ${w.week}`);
+  if (!x.id || !x.q || !x.a) throw new Error(`Question needs id, q and a: ${JSON.stringify(x).slice(0, 80)}`);
+  if (qids.has(x.id)) throw new Error(`Question id used twice: ${x.id}`);
+  qids.add(x.id);
+}
+const block = (lines) => (lines ? `\n\n\`\`\`${/^SELECT/.test(lines[0]) ? "sql" : "java"}\n${lines.join("\n")}\n\`\`\`` : "");
+const questionsMd = "<!-- Generated from data/questions.js by scripts/build.mjs. Do not edit. -->\n\n# Interview questions\n\n" +
+  bank.map((w) => `## Week ${w.week}: ${weeks[w.week - 1].title}\n\n` +
+    w.items.map((x) => `### ${x.q}${block(x.code)}\n\n${x.a}${block(x.fix)}`).join("\n\n")).join("\n\n") + "\n";
+
 const planJs =
   "// Generated from resources/interview_plan.md by scripts/build.mjs. Do not edit.\n" +
   `window.PLAN = ${JSON.stringify(weeks, null, 1)};\n`;
@@ -66,7 +80,7 @@ const readme = read("README.md").replace(
   (_, a, b) => `${a}\n\n${list}\n\n${b}`);
 
 let stale = false;
-for (const [path, text] of [["data/plan.js", planJs], ["README.md", readme]]) {
+for (const [path, text] of [["data/plan.js", planJs], ["README.md", readme], ["resources/interview_questions.md", questionsMd]]) {
   let old = "";
   try { old = read(path); } catch {}
   if (old === text) continue;

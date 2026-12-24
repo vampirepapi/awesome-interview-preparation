@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java interview questions</title>
+<meta name="description" content="Java, Spring, SQL and system design interview questions to test yourself on, with spaced review.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23141414' stroke-width='5'/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("prep_theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="side">
+  <a class="name" href="index.html">Interview preparation</a>
+  <nav aria-label="Main">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Home</a>
+    <a href="plan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Plan</a>
+    <a href="shitcode.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>ShitCode</a>
+    <a href="questions.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM9.5 8a2.5 2.5 0 1 1 2.5 2.5v.5M12 13.5v.01"/></svg>Questions</a>
+    <a href="resources.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h14v-3"/></svg>Resources</a>
+  </nav>
+</div>
+<main>
+<div class="head">
+  <div><h1>Interview questions</h1><p>Answer out loud first, then check. The ones you miss come back today, and the ones you know come back later.</p></div>
+  <div class="card score"><strong id="done"></strong> <span class="dim">/ <span id="total"></span> known</span><div class="bar"><i id="fill"></i></div><dl id="levels"></dl></div>
+</div>
+<div class="tools">
+  <label class="sr" for="topic">Topic</label>
+  <select id="topic"></select>
+</div>
+<section class="card flash" id="card" tabindex="-1" aria-label="Question"></section>
+<div class="sec"><h2>Browse all questions</h2></div>
+<div class="tools">
+  <label class="sr" for="q">Search questions</label><input id="q" type="search" placeholder="Search questions">
+</div>
+<div class="rows" id="list"></div>
+</main>
+<footer>
+  <div>
+    <p>Progress is saved in this browser only. Made by <a href="https://github.com/vampirepapi/awesome-interview-preparation">vampirepapi</a>.</p>
+    <button class="btn" id="theme" type="button">Light or dark</button>
+    <button class="btn" id="backup" type="button">Back up progress</button>
+    <button class="btn" id="restore" type="button">Restore</button>
+    <input id="restore-file" type="file" accept="application/json,.json" aria-label="Progress backup file" hidden>
+  </div>
+</footer>
+<script src="data/plan.js"></script>
+<script src="data/questions.js"></script>
+<script src="js/common.js"></script>
+<script src="js/questions.js"></script>
+</body>
+</html>
