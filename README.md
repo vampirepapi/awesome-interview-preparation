@@ -2,13 +2,14 @@
 
 A 24-week route to Java backend interviews, for people with around 3 years of experience and about 2 hours a day.
 
-It's a small static site with three pages:
+It's a small static site with four pages:
 
 | Page | What it does |
 |---|---|
-| [`index.html`](index.html) | The route map, your next day of study, and every learning resource |
-| [`plan.html`](plan.html) | All 24 weeks as a checklist |
+| [`index.html`](index.html) | Your next study task, your next problem, and progress by topic |
+| [`plan.html`](plan.html) | All 24 weeks as a checklist, with resources for each stage |
 | [`shitcode.html`](shitcode.html) | ShitCode, a tracker for the Blind 75 and NeetCode 150 |
+| [`resources.html`](resources.html) | Every learning resource, with search |
 
 Progress is saved in your browser only. Use **Back up progress** in the footer to move it to another device.
 
