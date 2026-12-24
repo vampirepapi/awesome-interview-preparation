@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShitCode problem tracker</title>
 <meta name="description" content="Track your progress through the Blind 75 and NeetCode 150 LeetCode problems.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23141414' stroke-width='5'/%3E%3C/svg%3E">
@@ -12,40 +12,38 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header class="top">
-  <nav class="wrap" aria-label="Main">
-    <a class="name" href="index.html">Interview preparation</a>
-    <a href="index.html">Map</a>
-    <a href="plan.html">Plan</a>
-    <a href="shitcode.html" aria-current="page">ShitCode</a>
-    <button id="theme" type="button" aria-label="Switch between light and dark">Light/dark</button>
+<div class="side">
+  <a class="name" href="index.html">Interview preparation</a>
+  <nav aria-label="Main">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Home</a>
+    <a href="plan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Plan</a>
+    <a href="shitcode.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>ShitCode</a>
+    <a href="resources.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h14v-3"/></svg>Resources</a>
   </nav>
-</header>
+  <button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Theme</button>
+</div>
 <main>
-<div class="pagehead">
-  <div class="wrap">
-    <div><h1>ShitCode</h1><p>The Blind 75 when you're short on time, the NeetCode 150 to cover all the bases.</p></div>
-    <div class="score"><strong id="done"></strong> solved<div class="bar"><i id="fill"></i></div></div>
-  </div>
+<div class="head">
+  <div><h1>ShitCode</h1><p>Do the Blind 75 when you're short on time, or the NeetCode 150 to cover all the bases. Star anything you want to revise.</p>
+    <a class="btn main" id="next" href="#" target="_blank" rel="noopener">Next</a></div>
+  <div class="card score"><strong id="done"></strong> <span class="dim">/ <span id="total"></span> solved</span><div class="bar"><i id="fill"></i></div><dl id="levels"></dl></div>
 </div>
-<div class="wrap">
-  <div class="toolbar filters">
-    <div class="tabs" role="group" aria-label="Problem list">
-      <button type="button" data-list="blind" aria-pressed="true">Blind 75</button>
-      <button type="button" data-list="all" aria-pressed="false">NeetCode 150</button>
-    </div>
-    <label class="sr" for="q">Search problems</label>
-    <input id="q" type="search" placeholder="Search problems">
-    <label class="sr" for="diff">Difficulty</label>
-    <select id="diff"><option value="">Any difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
-    <label class="tick"><input id="hide" type="checkbox"> Hide solved</label>
-    <button class="btn" id="random" type="button">Pick one for me</button>
+<div class="tools">
+  <div class="tabs" role="group" aria-label="Problem list">
+    <button type="button" data-list="blind" aria-pressed="true">Blind 75</button>
+    <button type="button" data-list="all" aria-pressed="false">NeetCode 150</button>
   </div>
-  <div id="problems"></div>
+  <label class="sr" for="q">Search problems</label><input id="q" type="search" placeholder="Search problems">
+  <label class="sr" for="diff">Difficulty</label>
+  <select id="diff"><option value="">Any difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+  <label class="sr" for="show">Show</label>
+  <select id="show"><option value="">All problems</option><option value="todo">Unsolved</option><option value="revise">Starred for revision</option></select>
+  <button class="btn" id="random" type="button">Pick one for me</button>
 </div>
+<div class="rows" id="problems"></div>
 </main>
 <footer>
-  <div class="wrap">
+  <div>
     <p>Progress is saved in this browser only. Made by <a href="https://github.com/vampirepapi/awesome-interview-preparation">vampirepapi</a>.</p>
     <button class="btn" id="backup" type="button">Back up progress</button>
     <button class="btn" id="restore" type="button">Restore</button>

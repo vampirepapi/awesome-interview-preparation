@@ -1,5 +1,5 @@
 // Shared by every page: saved progress, theme, safe text, and the backup buttons.
-const KEYS = { plan: "prep_plan_v1", problems: "shitcode_progress_v2", theme: "prep_theme" };
+const KEYS = { plan: "prep_plan_v1", problems: "shitcode_progress_v2", revise: "shitcode_revise_v1", theme: "prep_theme" };
 
 const store = {
   get(key) {
@@ -30,6 +30,25 @@ const LINES = [
 ];
 const lineOf = (week) => LINES.find((l) => week >= l.from && week <= l.to);
 
+
+const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+// The right-hand side of every topic row: progress bar, count, arrow.
+const meter = (n, total) => `<span class="bar"><i style="width:${pct(n, total)}%"></i></span><span class="n">${n} / ${total}</span>${CHEVRON}`;
+
+// First unticked study day; leftover weekend tasks only come up after day 120.
+function nextTask(done) {
+  const all = PLAN.flatMap((w) => w.tasks.map((t) => ({ ...t, week: w })));
+  return all.find((t) => t.day && !done.has(t.id)) || all.find((t) => !done.has(t.id));
+}
+// First unsolved problem, finishing the Blind 75 before the rest.
+function nextProblem(solved, items = PROBLEMS.flatMap((c) => c.items)) {
+  return items.find((p) => p[4] && !solved.has(p[0])) || items.find((p) => !solved.has(p[0]));
+}
+const leetcode = (p) => `https://leetcode.com/problems/${p[3]}/`;
+
+const resourceLink = (r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
+  <small>${r.kind[0].toUpperCase() + r.kind.slice(1)}${r.paid ? ", paid" : ""}${r.note ? `. ${esc(r.note)}` : ""}</small></li>`;
+
 $("#theme").addEventListener("click", () => {
   const root = document.documentElement;
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -38,7 +57,7 @@ $("#theme").addEventListener("click", () => {
 });
 
 $("#backup").addEventListener("click", () => {
-  const data = { plan: [...store.get(KEYS.plan)], problems: [...store.get(KEYS.problems)] };
+  const data = Object.fromEntries(["plan", "problems", "revise"].map((k) => [k, [...store.get(KEYS[k])]]));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
   a.download = "interview-prep-progress.json";
@@ -55,6 +74,6 @@ $("#restore-file").addEventListener("change", async (e) => {
   try { data = JSON.parse(await file.text()); } catch {}
   if (!Array.isArray(data?.plan) || !Array.isArray(data?.problems)) return alert("That isn't a progress backup from this site.");
   // Merge, so restoring an old backup never loses newer progress.
-  for (const k of ["plan", "problems"]) store.set(KEYS[k], new Set([...store.get(KEYS[k]), ...data[k].filter((x) => typeof x === "string")]));
+  for (const k of ["plan", "problems", "revise"]) store.set(KEYS[k], new Set([...store.get(KEYS[k]), ...(Array.isArray(data[k]) ? data[k] : []).filter((x) => typeof x === "string")]));
   location.reload();
 });
