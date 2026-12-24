@@ -1,74 +1,120 @@
-# awesome-interview-preparation
+# Awesome interview preparation
 
-## Interview Preparation Roadmap
+A 24-week route to Java backend interviews, for people with around 3 years of experience and about 2 hours a day.
 
-### **1. Java**
-   - **Basics**
-     - [Java SE Programming](https://www.udemy.com/course/java-se-programming/) (Paid)
-     - [W3Schools Java Tutorial](https://www.w3schools.com/java/default.asp)
-     - [Javatpoint Java Tutorial](https://www.javatpoint.com/java-tutorial)
-     - [Interview Questions PDF](https://github.com/in28minutes/JavaInterviewQuestionsAndAnswers/blob/master/JavaInterviewQuestions-UdemyCourse.pdf)
-   - **Collection Framework**
-     - [YouTube Playlist](https://youtube.com/playlist?list=PLd3UqWTnYXOkVR3OR9UZGyEt9RFUbaTMZ&si=xIqvKLqTuFpZ_EX9)
-   - **Java 8 Features**
-     - [Java 8 New Features in Simple Way](https://www.udemy.com/course/java-8-new-features-in-simple-way/) (Paid)
-     - [GeeksforGeeks Java 8 Features](https://www.geeksforgeeks.org/java-8-features/#comp)
+It's a small static site with three pages:
 
-### **2. Spring / Spring Boot**
-   - [Spring Interview Guide](https://vampirepapi.hashnode.dev/series/spring-interview-guide)
-   - [Spring Boot and Spring Framework Tutorial for Beginners](https://www.udemy.com/course/spring-boot-and-spring-framework-tutorial-for-beginners/) (Paid)
-   - [Spring Interview Questions and Answers](https://www.udemy.com/course/spring-interview-questions-and-answers/?couponCode=IND21PM) (Paid)
-   - [YouTube Playlist](https://youtube.com/playlist?list=PL0zysOflRCelmjxj-g4jLr3WKraSU_e8q&si=gE1_K7tso19QIorN)
+| Page | What it does |
+|---|---|
+| [`index.html`](index.html) | The route map, your next day of study, and every learning resource |
+| [`plan.html`](plan.html) | All 24 weeks as a checklist |
+| [`shitcode.html`](shitcode.html) | ShitCode, a tracker for the Blind 75 and NeetCode 150 |
 
-### **3. Data Structures & Algorithms (DSA)**
-   - [Strivers A2Z DSA Course](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/)
-   - [NeetCode Practice](https://neetcode.io/practice)
-   - [Hello Algo](https://www.hello-algo.com/en/)
-   - [YouTube Playlist - Backtracking & DP](https://www.youtube.com/playlist?list=PL_z_8CaSLPWekqhdCPmFohncHwz8TY2Go)
-   - [LinkedIn - Interview Strategy](https://www.linkedin.com/posts/revanthmurigipudi_interview-strategy-jobsearch-activity-6925695025636929536-jfUb/)
-   - [Algo Monster Flowchart](https://algo.monster/flowchart)
-   - [GitHub - Awesome LeetCode Resources](https://github.com/ashishps1/awesome-leetcode-resources?tab=readme-ov-file)
-   - [LinkedIn - Guide](https://www.linkedin.com/feed/update/urn:li:activity:7215396273753874432/)
+Progress is saved in your browser only. Use **Back up progress** in the footer to move it to another device.
 
-### **4. System Design**
-   - [LinkedIn - Starting Guide](https://www.linkedin.com/feed/update/urn:li:activity:7215396273753874432/)
-   - [YouTube Playlist - Solid Principles & Design Patterns](https://youtube.com/playlist?list=PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW&si=XKroJMMFKjJXIzdF)
-   - [LinkedIn - LLD Prep](https://www.linkedin.com/posts/revanthmurigipudi_lld-prep-revanth-murigipudi-activity-6926442005560532992-EJqt/?utm_source=linkedin_share&utm_medium=member_desktop_web)
-   - [LinkedIn - HLD Prep](https://www.linkedin.com/posts/revanthmurigipudi_system-design-interview-prep-notes-revanth-activity-6926059623439372288-xDed/?utm_source=linkedin_share&utm_medium=member_desktop_web)
-   - [GitHub - Awesome LLD Resource](https://github.com/ashishps1/awesome-low-level-design)
-   - [YouTube Playlist - LLD Problems](https://www.youtube.com/playlist?list=PL12BCqE-Lp650Cg6FZW7SoZwN8Rw1WJI7)
-   - [GitHub - System Design Books](https://github.com/vampirepapi/system-design-guide/tree/main/books)
+## The route
 
-### **5. Behavioral Questions**
-   - [GitHub - Awesome Behavioral Interviews](https://github.com/ashishps1/awesome-behavioral-interviews)
-   - Use the STAR method (Situation, Task, Action, Result)
-   - Keep answers concise: 4-5 sentences per section
-   - Prepare both detailed and short versions of answers
+| Weeks | Topic |
+|---|---|
+| 1–6 | Core Java, Java 8, concurrency |
+| 7–8 | SOLID principles |
+| 9–12 | Design patterns |
+| 13–16 | Spring Boot |
+| 17–22 | Data structures and algorithms |
+| 23–24 | System design, behavioral and mock interviews |
 
-### **6. Additional Resources**
-   - [GitHub - Awesome Interview Questions](https://github.com/DopplerHQ/awesome-interview-questions)
+## Resources
 
-### **7. 🔥 ShitCode Problem Lists**
-   - Launch the in-app `🔥 ShitCode` button (top-right) to open the dedicated tracker.
-   - Direct link: [ShitCode Tracker](./shitcode.html)
+<!-- resources:start (generated from data/resources.js, do not edit here) -->
 
-### **8. Mock Interviews**
-   - Schedule and conduct mock interviews to refine your skills and receive constructive feedback.
+### Java
 
-### **9. Final Review**
-   - Revise key topics, practice relaxation techniques, and review your interview strategies.
+**Basics**
 
-### Still WIP ..
+- [Java SE Programming](https://www.udemy.com/course/java-se-programming/) (paid)
+- [W3Schools Java tutorial](https://www.w3schools.com/java/default.asp)
+- [Javatpoint Java tutorial](https://www.javatpoint.com/java-tutorial)
+- [Java interview questions PDF](https://github.com/in28minutes/JavaInterviewQuestionsAndAnswers/blob/master/JavaInterviewQuestions-UdemyCourse.pdf): Compilation of the most asked questions
+- [Java post on LinkedIn](https://lnkd.in/dUNA6vsU)
 
-#### Uncategorized - 
-Spring Boot:
-https://lnkd.in/gz2A5ih2
+**Collections**
 
-Low Level Design:
-https://lnkd.in/dJkgzKxf
+- [Collection framework playlist](https://youtube.com/playlist?list=PLd3UqWTnYXOkVR3OR9UZGyEt9RFUbaTMZ)
 
-JAVA:
-https://lnkd.in/dUNA6vsU
+**Java 8**
 
-High Level Design:
-https://lnkd.in/d8eDwYVA
+- [Java 8 New Features in Simple Way](https://www.udemy.com/course/java-8-new-features-in-simple-way/) (paid)
+- [GeeksforGeeks Java 8 features](https://www.geeksforgeeks.org/java-8-features/)
+
+### Spring and Spring Boot
+
+**Learn**
+
+- [Spring Boot and Spring Framework Tutorial for Beginners](https://www.udemy.com/course/spring-boot-and-spring-framework-tutorial-for-beginners/) (paid)
+- [Spring Boot playlist](https://youtube.com/playlist?list=PL0zysOflRCelmjxj-g4jLr3WKraSU_e8q)
+- [Spring Boot post on LinkedIn](https://lnkd.in/gz2A5ih2)
+
+**Interview questions**
+
+- [Spring interview guide](https://vampirepapi.hashnode.dev/series/spring-interview-guide): Compilation of the most asked questions
+- [Spring Interview Questions and Answers](https://www.udemy.com/course/spring-interview-questions-and-answers/) (paid): Important
+
+### Data structures and algorithms
+
+**Where to start**
+
+- [DSA starting guide on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7215396273753874432/): Great guide, can be your starting point too
+- [Interview strategy on LinkedIn](https://www.linkedin.com/posts/revanthmurigipudi_interview-strategy-jobsearch-activity-6925695025636929536-jfUb/): For when you're confused about where to start
+- [Algo Monster flowchart](https://algo.monster/flowchart): A flowchart for picking an approach to any DSA question
+
+**Learn and practise**
+
+- [Striver's A2Z DSA course](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/)
+- [NeetCode practice](https://neetcode.io/practice)
+- [Hello Algo](https://www.hello-algo.com/en/)
+- [Backtracking and DP playlist](https://www.youtube.com/playlist?list=PL_z_8CaSLPWekqhdCPmFohncHwz8TY2Go): The one for backtracking and DP
+- [Awesome LeetCode Resources](https://github.com/ashishps1/awesome-leetcode-resources): Give this a look at least once
+
+### System design
+
+**Low-level design**
+
+- [SOLID principles and design patterns playlist](https://youtube.com/playlist?list=PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW): Also useful for weeks 7 to 12
+- [LLD prep on LinkedIn](https://www.linkedin.com/posts/revanthmurigipudi_lld-prep-revanth-murigipudi-activity-6926442005560532992-EJqt/): Good if you're new to LLD
+- [Awesome Low Level Design](https://github.com/ashishps1/awesome-low-level-design)
+- [LLD problems playlist](https://www.youtube.com/playlist?list=PL12BCqE-Lp650Cg6FZW7SoZwN8Rw1WJI7): LLD problems explained simply
+- [Low-level design post on LinkedIn](https://lnkd.in/dJkgzKxf)
+
+**High-level design**
+
+- [System design starting guide on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7215396273753874432/): Check this if you don't know where to begin
+- [HLD prep on LinkedIn](https://www.linkedin.com/posts/revanthmurigipudi_system-design-interview-prep-notes-revanth-activity-6926059623439372288-xDed/): Good if you're new to HLD
+- [System design books](https://github.com/vampirepapi/system-design-guide/tree/main/books): Great ones if you love reading
+- [High-level design post on LinkedIn](https://lnkd.in/d8eDwYVA)
+
+### Behavioral and general
+
+**Behavioral**
+
+- [Awesome Behavioral Interviews](https://github.com/ashishps1/awesome-behavioral-interviews)
+
+**General**
+
+- [Awesome Interview Questions](https://github.com/DopplerHQ/awesome-interview-questions): Most asked questions for Java, Python and many more
+- [Developer roadmaps](https://roadmap.sh/)
+
+<!-- resources:end -->
+
+## Run it
+
+Open `index.html` in a browser. There is nothing to install.
+
+## Edit it
+
+| To change | Edit | Then |
+|---|---|---|
+| Resources | `data/resources.js` | `node scripts/build.mjs` |
+| The study plan | `resources/interview_plan.md` | `node scripts/build.mjs` |
+| Problems | `data/problems.js` | nothing |
+
+The build script needs Node and has no dependencies. Pushing to `main` deploys to GitHub Pages, and the deploy stops if you forgot to run it.

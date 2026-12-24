@@ -1,212 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Interactive Star Wars themed Interview Preparation Mind Map with resources for Java, Spring Boot, DSA, System Design, and more" />
-  <meta name="theme-color" content="#0f0c29" />
-  <title>Interview Preparation Mind Map | Study Roadmap</title>
-  <link rel="stylesheet" href="css/styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java interview preparation</title>
+<meta name="description" content="A 24-week route to Java backend interviews: daily plan, learning resources and a LeetCode tracker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23141414' stroke-width='5'/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("prep_theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <canvas id="starry-bg"></canvas>
-  <div id="spaceship"></div>
-  <div id="grogu"></div>
-  <div id="tie-fighters"></div>
-  <div id="lasers"></div>
-  <div class="mindmap">
-    <div class="node root">
-      <span class="node-content">Interview Preparation Roadmap</span>
-      <div class="children">
-        <!-- Java Section -->
-        <div class="node">
-          <span class="node-content">Java</span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content">Basics</span>
-              <div class="children">
-                <div class="node">
-                  <span class="node-content"><a href="https://www.udemy.com/course/java-se-programming/" target="_blank" rel="noopener noreferrer">Java SE Programming (Paid)</a></span>
-                </div>
-                <div class="node">
-                  <span class="node-content"><a href="https://www.w3schools.com/java/default.asp" target="_blank" rel="noopener noreferrer">W3Schools Java Tutorial</a></span>
-                </div>
-                <div class="node">
-                  <span class="node-content"><a href="https://www.javatpoint.com/java-tutorial" target="_blank" rel="noopener noreferrer">Javatpoint Java Tutorial</a></span>
-                </div>
-                <div class="node">
-                  <span class="node-content"><a href="https://github.com/in28minutes/JavaInterviewQuestionsAndAnswers/blob/master/JavaInterviewQuestions-UdemyCourse.pdf" target="_blank" rel="noopener noreferrer">Interview Questions PDF</a></span>
-                </div>
-              </div>
-            </div>
-            <div class="node">
-              <span class="node-content">Collection Framework</span>
-              <div class="children">
-                <div class="node">
-                  <span class="node-content"><a href="https://youtube.com/playlist?list=PLd3UqWTnYXOkVR3OR9UZGyEt9RFUbaTMZ&si=xIqvKLqTuFpZ_EX9" target="_blank" rel="noopener noreferrer">YouTube Playlist</a></span>
-                </div>
-              </div>
-            </div>
-            <div class="node">
-              <span class="node-content">Java 8 Features</span>
-              <div class="children">
-                <div class="node">
-                  <span class="node-content"><a href="https://www.udemy.com/course/java-8-new-features-in-simple-way/" target="_blank" rel="noopener noreferrer">Java 8 New Features in Simple Way (Paid)</a></span>
-                </div>
-                <div class="node">
-                  <span class="node-content"><a href="https://www.geeksforgeeks.org/java-8-features/#comp" target="_blank" rel="noopener noreferrer">GeeksforGeeks Java 8 Features</a></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Spring / Spring Boot Section -->
-        <div class="node">
-          <span class="node-content">Spring / Spring Boot</span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content"><a href="https://vampirepapi.hashnode.dev/series/spring-interview-guide" target="_blank" rel="noopener noreferrer">Spring Interview Guide</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.udemy.com/course/spring-boot-and-spring-framework-tutorial-for-beginners/" target="_blank" rel="noopener noreferrer">Spring Boot Tutorial (Paid)</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.udemy.com/course/spring-interview-questions-and-answers/?couponCode=IND21PM" target="_blank" rel="noopener noreferrer">Spring Interview Q&A (Paid)</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://youtube.com/playlist?list=PL0zysOflRCelmjxj-g4jLr3WKraSU_e8q&si=gE1_K7tso19QIorN" target="_blank" rel="noopener noreferrer">YouTube Playlist</a></span>
-            </div>
-          </div>
-        </div>
-        <!-- Data Structures & Algorithms (DSA) Section -->
-        <div class="node">
-          <span class="node-content">Data Structures & Algorithms (DSA)</span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content"><a href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/" target="_blank" rel="noopener noreferrer">Strivers A2Z DSA Course</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://neetcode.io/practice" target="_blank" rel="noopener noreferrer">NeetCode Practice</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.hello-algo.com/en/" target="_blank" rel="noopener noreferrer">Hello Algo</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.youtube.com/playlist?list=PL_z_8CaSLPWekqhdCPmFohncHwz8TY2Go" target="_blank" rel="noopener noreferrer">YouTube - Backtracking & DP</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.linkedin.com/posts/revanthmurigipudi_interview-strategy-jobsearch-activity-6925695025636929536-jfUb/" target="_blank" rel="noopener noreferrer">LinkedIn - Interview Strategy</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://algo.monster/flowchart" target="_blank" rel="noopener noreferrer">Algo Monster Flowchart</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://github.com/ashishps1/awesome-leetcode-resources?tab=readme-ov-file" target="_blank" rel="noopener noreferrer">GitHub - Awesome LeetCode Resources</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7215396273753874432/" target="_blank" rel="noopener noreferrer">LinkedIn - Guide</a></span>
-            </div>
-          </div>
-        </div>
-        <!-- System Design Section -->
-        <div class="node">
-          <span class="node-content">System Design</span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7215396273753874432/" target="_blank" rel="noopener noreferrer">LinkedIn - Starting Guide</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://youtube.com/playlist?list=PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW&si=XKroJMMFKjJXIzdF" target="_blank" rel="noopener noreferrer">YouTube Playlist - Solid Principles & Design Patterns</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.linkedin.com/posts/revanthmurigipudi_lld-prep-revanth-murigipudi-activity-6926442005560532992-EJqt/?utm_source=linkedin_share&utm_medium=member_desktop_web" target="_blank" rel="noopener noreferrer">LinkedIn - LLD Prep</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.linkedin.com/posts/revanthmurigipudi_system-design-interview-prep-notes-revanth-activity-6926059623439372288-xDed/?utm_source=linkedin_share&utm_medium=member_desktop_web" target="_blank" rel="noopener noreferrer">LinkedIn - HLD Prep</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://github.com/ashishps1/awesome-low-level-design" target="_blank" rel="noopener noreferrer">GitHub - Awesome LLD Resource</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://www.youtube.com/playlist?list=PL12BCqE-Lp650Cg6FZW7SoZwN8Rw1WJI7" target="_blank" rel="noopener noreferrer">YouTube Playlist - LLD Problems</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://github.com/vampirepapi/system-design-guide/tree/main/books" target="_blank" rel="noopener noreferrer">GitHub - System Design Books</a></span>
-            </div>
-          </div>
-        </div>
-        <!-- Behavioral Questions Section -->
-        <div class="node">
-          <span class="node-content">Behavioral Questions</span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content"><a href="https://github.com/ashishps1/awesome-behavioral-interviews" target="_blank" rel="noopener noreferrer">GitHub - Awesome Behavioral Interviews</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content">STAR Method</span>
-              <div class="children">
-                <div class="node">
-                  <span class="node-content">Situation: Describe the context</span>
-                </div>
-                <div class="node">
-                  <span class="node-content">Task: Explain your responsibility</span>
-                </div>
-                <div class="node">
-                  <span class="node-content">Action: What steps did you take?</span>
-                </div>
-                <div class="node">
-                  <span class="node-content">Result: What was the outcome?</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Additional Resources Section -->
-        <div class="node">
-          <span class="node-content">
-            Additional Resources
-            <span class="hot-tag">NEW*</span>
-          </span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content"><a href="https://github.com/DopplerHQ/awesome-interview-questions" target="_blank" rel="noopener noreferrer">GitHub - Awesome Interview Questions</a></span>
-            </div>
-            <div class="node">
-              <span class="node-content"><a href="https://roadmap.sh/" target="_blank" rel="noopener noreferrer">Awesome Roadmaps</a></span>
-            </div>
-          </div>
-        </div>
-        <!-- Mock Interviews Section -->
-        <div class="node">
-          <span class="node-content">Mock Interviews</span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content">Schedule and conduct mock interviews to refine your skills and receive constructive feedback.</span>
-            </div>
-          </div>
-        </div>
-        <!-- Final Review Section -->
-        <div class="node">
-          <span class="node-content">Final Review</span>
-          <div class="children">
-            <div class="node">
-              <span class="node-content">Revise key topics, practice relaxation techniques, and review your interview strategies.</span>
-            </div>
-          </div>
-        </div>
-      </div>
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="index.html">Interview preparation</a>
+    <a href="index.html" aria-current="page">Map</a>
+    <a href="plan.html">Plan</a>
+    <a href="shitcode.html">ShitCode</a>
+    <button id="theme" type="button" aria-label="Switch between light and dark">Light/dark</button>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>The 24-week route to Java backend interviews</h1>
+      <p class="lead">About two hours a day, five days a week, plus weekend review. Built for around 3 years of experience.</p>
+    </div>
+    <div class="sign" id="next" aria-live="polite"></div>
+  </div>
+</section>
+<section class="band wrap">
+  <div class="headrow"><h2>Route map</h2><span class="dim" id="total"></span></div>
+  <ol class="map" id="map" style="margin:0;list-style:none"></ol>
+  <ul class="key" id="key" style="margin-top:20px"></ul>
+</section>
+<section class="band wrap">
+  <div class="headrow"><h2>Resources</h2>
+    <div class="filters">
+      <label class="sr" for="q">Search resources</label>
+      <input id="q" type="search" placeholder="Search resources">
+      <label class="tick"><input id="free" type="checkbox"> Free only</label>
     </div>
   </div>
-  <footer class="dynamic-footer">
-    <p>Made with <span class="heart">♥</span> by vampirepapi</p>
-  </footer>
-  <audio id="starwars-music" loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-    Your browser does not support the audio element.
-  </audio>
-  <button id="music-toggle">🔇 Play Music</button>
-  <button id="dark-mode-toggle">🌙 Dark Mode</button>
-  <button id="shitcode-button">🔥 ShitCode</button>
-  <script src="js/script.js"></script>
+  <div id="resources"></div>
+</section>
+<section class="band wrap two">
+  <div class="card">
+    <h2>Practise problems</h2>
+    <p>ShitCode tracks your way through the two lists most people work from.</p>
+    <div id="lists"></div>
+    <a class="btn main" style="margin-top:24px" href="shitcode.html">Open ShitCode</a>
+  </div>
+  <div class="card">
+    <h2>Answer behavioral questions with STAR</h2>
+    <dl class="star">
+      <dt>Situation</dt><dd>Describe the context</dd>
+      <dt>Task</dt><dd>Explain your responsibility</dd>
+      <dt>Action</dt><dd>What steps did you take?</dd>
+      <dt>Result</dt><dd>What was the outcome?</dd>
+    </dl>
+    <p style="margin-bottom:0">Keep each part to 4 or 5 sentences, and prepare a short and a detailed version of every story. Then try them out in mock interviews and ask for feedback.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Progress is saved in this browser only. Made by <a href="https://github.com/vampirepapi/awesome-interview-preparation">vampirepapi</a>.</p>
+    <button class="btn" id="backup" type="button">Back up progress</button>
+    <button class="btn" id="restore" type="button">Restore</button>
+    <input id="restore-file" type="file" accept="application/json,.json" aria-label="Progress backup file" hidden>
+  </div>
+</footer>
+<script src="data/plan.js"></script>
+<script src="data/resources.js"></script>
+<script src="data/problems.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

@@ -214,12 +214,12 @@
 *   [ ] **Day 77:** Validation: Bean Validation API (`javax.validation` / `jakarta.validation`). Using annotations like `@NotNull`, `@Size`, `@Email` on DTOs/Entities. Using `@Valid` in controller methods.
 *   [ ] **Day 78:** Profiles: Managing environment-specific configurations using `@Profile` annotation and `application-{profile}.properties` files (e.g., `dev`, `test`, `prod`).
 *   [ ] **Day 79:** Introduction to Spring Boot Actuator: Exposing operational endpoints (`/actuator/health`, `/actuator/info`, `/actuator/metrics`, etc.). Configuration.
-*   [ ] **Day 80:** Introduction to Spring Boot Testing: Dependencies (`spring-boot-starter-test`). JUnit 5 basics (`@Test`). `@SpringBootTest` for loading application context. Mocking dependencies using `@MockBean` and Mockito basics (`when`, `verify`).
+*   [ ] **Day 80:** Introduction to Spring Boot Testing: Dependencies (`spring-boot-starter-test`). JUnit 5 basics (`@Test`). `@SpringBootTest` for loading application context. Mocking dependencies using `@MockitoBean` (replaces `@MockBean`, deprecated since Spring Boot 3.4) and Mockito basics (`when`, `verify`).
 *   **Weekend:**
     *   [ ] Add global exception handling (`@ControllerAdvice`) to your project.
     *   [ ] Add validation (`@Valid` and validation annotations) to your API endpoints.
     *   [ ] Configure profiles (e.g., different DB settings for dev/test).
-    *   [ ] Write basic unit tests for a Service class (using `@MockBean` for repository).
+    *   [ ] Write basic unit tests for a Service class (plain Mockito: `@Mock` repository, `@InjectMocks` service).
     *   [ ] Write basic integration tests for a Controller endpoint (using `MockMvc`).
     *   [ ] Explore available Actuator endpoints on your running application.
 
@@ -286,7 +286,7 @@
 *   [ ] **Day 101:** Simple Sorting Algorithms: Bubble Sort, Selection Sort, Insertion Sort. Implementation, Time/Space Complexity (O(n^2)). Best case for Insertion Sort.
 *   [ ] **Day 102:** Efficient Sorting Algorithms: Merge Sort. Divide and Conquer strategy. Implementation (recursive), Time/Space Complexity (O(n log n), O(n) space). Stable sort.
 *   [ ] **Day 103:** Efficient Sorting Algorithms: Quick Sort. Divide and Conquer strategy. Implementation (recursive, partitioning), Time/Space Complexity (Average O(n log n), Worst O(n^2)), In-place sort (O(log n) space for recursion stack). Pivot selection impact.
-*   [ ] **Day 104:** Comparison of Sorting Algorithms. Heap Sort (using Heap knowledge). Java's `Arrays.sort()` / `Collections.sort()` (uses TimSort - hybrid). When to use which?
+*   [ ] **Day 104:** Comparison of Sorting Algorithms. Heap Sort (using Heap knowledge). Java's built-in sorts: `Arrays.sort()` on primitives uses dual-pivot quicksort; `Collections.sort()` and object arrays use TimSort (stable). When to use which?
 *   [ ] **Day 105:** Searching Algorithms: Linear Search (O(n)). Binary Search (O(log n) - requires sorted array). Implementation (iterative, recursive). Practice: Binary Search problems (LeetCode Easy/Medium - e.g., Search Insert Position, Find Minimum in Rotated Sorted Array).
 *   **Weekend:**
     *   [ ] Review all sorting algorithms covered (implementations, complexities, stability, space).
