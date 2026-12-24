@@ -1,0 +1,66 @@
+// Regenerates the two derived files. No dependencies: `node scripts/build.mjs`
+//   resources/interview_plan.md -> data/plan.js
+//   data/resources.js           -> the resource list inside README.md
+// `--check` changes nothing and fails if either file is out of date.
+import { readFileSync, writeFileSync } from "node:fs";
+import vm from "node:vm";
+
+const root = new URL("../", import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), "utf8");
+const load = (p) => {
+  const ctx = { window: {} };
+  vm.runInNewContext(read(p), ctx);
+  return ctx.window;
+};
+
+function parsePlan(md) {
+  const weeks = [];
+  let week, group;
+  for (const line of md.split(/\r?\n/)) {
+    let m;
+    if ((m = line.match(/^##### Week (\d+): (.+)/))) {
+      week = { n: +m[1], title: m[2].trim(), tasks: [] };
+      weeks.push(week);
+      group = "day";
+    } else if (week && (m = line.match(/^\*\s+\*\*(.+?):\*\*\s*$/))) {
+      group = /daily/i.test(m[1]) ? "daily" : "weekend";
+    } else if (week && (m = line.match(/^\s*\*\s+\[ \]\s+(.+)/))) {
+      const day = m[1].match(/^\*\*Day (\d+):\*\*\s*(.+)/);
+      if (day) week.tasks.push({ id: `d${day[1]}`, day: +day[1], text: day[2].trim() });
+      else {
+        const k = week.tasks.filter((t) => t.group === group).length + 1;
+        week.tasks.push({ id: `w${week.n}-${group}-${k}`, group, text: m[1].trim() });
+      }
+    } else if (/^(#{1,4} |---)/.test(line)) week = undefined;
+  }
+  return weeks;
+}
+
+const weeks = parsePlan(read("resources/interview_plan.md"));
+const days = weeks.flatMap((w) => w.tasks).filter((t) => t.day).map((t) => t.day);
+if (weeks.length !== 24 || days.length !== 120 || days.some((d, i) => d !== i + 1))
+  throw new Error(`Plan should have 24 weeks and days 1-120 in order; found ${weeks.length} weeks, ${days.length} days`);
+
+const planJs =
+  "// Generated from resources/interview_plan.md by scripts/build.mjs. Do not edit.\n" +
+  `window.PLAN = ${JSON.stringify(weeks, null, 1)};\n`;
+
+const list = load("data/resources.js").RESOURCES.map((t) =>
+  `### ${t.name}\n\n` +
+  t.groups.map((g) => `**${g.name}**\n\n` + g.items.map((r) =>
+    `- [${r.title}](${r.url})${r.paid ? " (paid)" : ""}${r.note ? `: ${r.note}` : ""}`).join("\n")).join("\n\n")
+).join("\n\n");
+const readme = read("README.md").replace(
+  /(<!-- resources:start.*?-->)[\s\S]*?(<!-- resources:end -->)/,
+  (_, a, b) => `${a}\n\n${list}\n\n${b}`);
+
+let stale = false;
+for (const [path, text] of [["data/plan.js", planJs], ["README.md", readme]]) {
+  let old = "";
+  try { old = read(path); } catch {}
+  if (old === text) continue;
+  stale = true;
+  if (process.argv.includes("--check")) console.error(`${path} is out of date. Run: node scripts/build.mjs`);
+  else { writeFileSync(new URL(path, root), text); console.log(`updated ${path}`); }
+}
+if (stale && process.argv.includes("--check")) process.exit(1);
